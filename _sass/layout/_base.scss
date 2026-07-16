@@ -116,6 +116,10 @@ blockquote {
 
 a {
   &:focus {
+    outline: 0;
+  }
+
+  &:focus-visible {
     @extend %tab-focus;
   }
 
