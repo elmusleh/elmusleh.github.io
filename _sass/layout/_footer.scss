@@ -4,9 +4,9 @@
 
 .page__footer {
   @include clearfix;
+
   background-color: var(--global-footer-bg-color);
   color: var(--global-text-color-light);
-
   float: left;
   margin-left: 0;
   margin-right: 0;
@@ -15,20 +15,19 @@
 
   /* sticky footer fix start */
   position: absolute;
-  bottom: 0em;
+  bottom: 0;
   height: auto;
+
   /* sticky footer fix end */
 
   margin-top: 3em;
-
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.45s;
-          animation-delay: 0.45s;
+  animation: intro 0.3s both;
+  animation-delay: 0.45s;
   border-top: 1px solid var(--global-dark-border-color);
 
   footer {
     @include clearfix;
+
     margin-left: auto;
     margin-right: auto;
     margin-top: 1em;
@@ -78,7 +77,7 @@
     text-transform: uppercase;
   }
 
-  li + li:before {
+  li + li::before {
     content: "";
     padding-right: 5px;
   }

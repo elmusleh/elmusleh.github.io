@@ -8,11 +8,8 @@
   height: fit-content;
   top: 0;
   width: 100%;
-
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
+  animation: intro 0.3s both;
+  animation-delay: 0.15s;
   z-index: 20;
 
   &::after {
@@ -27,6 +24,7 @@
   &__inner-wrap {
     @include container;
     @include clearfix;
+
     padding: 0.5em 1em;
     font-family: $sans-serif-narrow;
 
@@ -45,7 +43,6 @@
 }
 
 .masthead__menu {
-
   ul {
     margin: 0;
     padding: 0;

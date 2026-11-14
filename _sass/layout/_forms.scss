@@ -3,7 +3,7 @@
    ========================================================================== */
 
 form {
-  margin: 0 0 5px 0;
+  margin: 0 0 5px;
 
   fieldset {
     margin-bottom: 5px;
@@ -29,7 +29,7 @@ form {
 
   ul {
     list-style-type: none;
-    margin: 0 0 5px 0;
+    margin: 0 0 5px;
     padding: 0;
   }
 
@@ -43,7 +43,6 @@ input,
 button,
 select,
 textarea {
-  vertical-align: baseline;
   *vertical-align: middle;
 }
 
@@ -130,7 +129,6 @@ input[type="file"] {
   padding: initial;
   line-height: initial;
   border: initial;
-  background-color: transparent;
   background-color: initial;
   box-shadow: none;
 }
@@ -222,7 +220,6 @@ textarea[readonly] {
 input:focus,
 textarea:focus {
   border-color: var(--global-border-color);
-  outline: 0;
   outline: thin dotted \9;
 }
 
@@ -272,8 +269,7 @@ select:focus {
 }
 
 .form-inline .radio,
-.form-inline .checkbox,
-.form-inline .radio {
+.form-inline .checkbox {
   padding-left: 0;
   margin-bottom: 0;
   vertical-align: middle;
@@ -328,7 +324,7 @@ select:focus {
    .form--loading
    ========================================================================== */
 
-.form--loading:before {
+.form--loading::before {
   content: '';
 }
 
@@ -336,7 +332,7 @@ select:focus {
   display: block;
 }
 
-.form:before {
+.form::before {
   position: absolute;
   top: 0;
   left: 0;
@@ -365,6 +361,7 @@ select:focus {
     list-style: none;
     margin-left: 0;
     padding-left: 0;
+
     li {
       list-style-type: none;
     }

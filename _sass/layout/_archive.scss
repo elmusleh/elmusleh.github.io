@@ -39,9 +39,8 @@
   }
 }
 
-/* remove border*/
+/* remove border */
 .page__content {
-
   .archive__item-title {
     margin-top: 1em;
     border-bottom: none;
@@ -60,6 +59,7 @@
 .archive__item-teaser {
   border-radius: $border-radius;
   overflow: hidden;
+
   img {
     width: 100%;
   }
@@ -151,14 +151,16 @@
 
   @include breakpoint($small) {
     @include gallery(5 of 10);
+
     .archive__item-teaser {
       max-height: 200px;
     }
   }
 
   @include breakpoint($medium) {
-    margin-left: 0; /* reset before mixin does its thing*/
-    margin-right: 0; /* reset before mixin does its thing*/
+    margin-left: 0; /* reset before mixin does its thing */
+    margin-right: 0; /* reset before mixin does its thing */
+
     @include gallery(2.5 of 10);
 
     .archive__item-teaser {
@@ -178,7 +180,8 @@
    ========================================================================== */
 
 .feature__wrapper {
-  @include clearfix();
+  @include clearfix;
+
   margin-bottom: 2em;
   border-bottom: 1px solid var(--global-border-color);
 }
@@ -189,6 +192,7 @@
 
   @include breakpoint($small) {
     margin-bottom: 0;
+
     @include gallery(4 of 12);
 
     .feature__item-teaser {
@@ -198,7 +202,8 @@
   }
 
   &--left {
-    @include full();
+    @include full;
+
     font-size: 1.25rem;
 
     .archive__item-teaser {
@@ -219,7 +224,8 @@
   }
 
   &--right {
-    @include full();
+    @include full;
+
     font-size: 1.25rem;
 
     .archive__item-teaser {
@@ -242,7 +248,8 @@
   }
 
   &--center {
-    @include full();
+    @include full;
+
     font-size: 1.25rem;
 
     .archive__item-teaser {

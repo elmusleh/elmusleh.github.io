@@ -11,7 +11,6 @@ body {
   /* Set via _themes.scss */
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
-
   margin: 0;
   padding: $masthead-height 0 0;
   padding-bottom: 9em;
@@ -68,6 +67,7 @@ u,
 ins {
   text-decoration: none;
   border-bottom: 1px solid var(--global-text-color);
+
   a {
     color: inherit;
   }
@@ -105,7 +105,7 @@ blockquote {
   cite {
     font-style: italic;
 
-    &:before {
+    &::before {
       content: "\2014";
       padding-right: 5px;
     }
@@ -136,7 +136,7 @@ tt, code, kbd, samp, pre {
 }
 
 pre {
-  overflow-x: auto; /* add scrollbars to wide code blocks*/
+  overflow-x: auto; /* add scrollbars to wide code blocks */
 }
 
 a > code,
@@ -153,9 +153,9 @@ td > code {
   border-radius: $border-radius;
   box-shadow: $box-shadow;
 
-  &:before, &:after {
+  &::before, &::after {
     letter-spacing: -0.2em;
-    content: "\00a0"; /* non-breaking space*/
+    content: "\00a0"; /* non-breaking space */
   }
 }
 
@@ -195,7 +195,6 @@ li ol {
 /* Figures and images */
 
 figure {
-  display: -webkit-box;
   display: flex;
   -webkit-box-pack: justify;
           justify-content: space-between;
@@ -213,7 +212,6 @@ figure {
   img {
     width: 100%;
     border-radius: $border-radius;
-    -webkit-transition: $global-transition;
     transition: $global-transition;
   }
 
@@ -260,7 +258,6 @@ figcaption {
     color: inherit;
     text-decoration: none;
     border-bottom: 1px solid var(--global-border-color );
-    -webkit-transition: $global-transition;
     transition: $global-transition;
 
     &:hover {
@@ -325,10 +322,11 @@ nav {
    ANIMATIONS
    ========================================================================== */
 
-   @-webkit-keyframes intro {
+   @keyframes intro {
     0% {
       opacity: 0;
     }
+
     100% {
       opacity: 1;
     }
@@ -338,6 +336,7 @@ nav {
     0% {
       opacity: 0;
     }
+
     100% {
       opacity: 1;
     }
@@ -345,7 +344,6 @@ nav {
 
 /* Global animation transition */
 b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
-  -webkit-transition: $global-transition;
   transition: $global-transition;
 }
 
