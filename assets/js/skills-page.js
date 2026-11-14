@@ -117,14 +117,14 @@
           Utils.log('Loaded skills data', { count: data.length });
           
           if (data.length === 0) {
-            showEmptyState(container, skillsUrl);
+            showEmptyState(container);
             return;
           }
 
           var skillsMap = processSkillsData(data);
           
           if (Object.keys(skillsMap).length === 0) {
-            showEmptyState(container, skillsUrl);
+            showEmptyState(container);
             return;
           }
 
@@ -297,7 +297,7 @@
         }
 
         if (keysToRender.length === 0) {
-          showEmptyState(container, skillsUrl);
+          showEmptyState(container);
           return;
         }
 
@@ -559,7 +559,7 @@
      * @param {HTMLElement} container - Container element
      * @param {string} skillsUrl - Base skills URL
      */
-    function showEmptyState(container, skillsUrl) {
+    function showEmptyState(container) {
       var emptyDiv = document.createElement('div');
       emptyDiv.className = 'skills-empty';
       emptyDiv.innerHTML = 
