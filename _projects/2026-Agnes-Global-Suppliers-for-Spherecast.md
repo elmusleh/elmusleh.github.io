@@ -56,6 +56,7 @@ A Playwright-based scraper was designed to fetch real supplier data with `robots
 ## Honest Scope
 
 This was a hackathon prototype built under time pressure. Notable limitations:
+
 - Compliance data was hardcoded, not dynamically scraped
 - Supplier trust scores used seeded random data, not real ERP data
 - Full portfolio analysis (143 ingredients) takes ~12 minutes sequentially

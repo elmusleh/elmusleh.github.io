@@ -27,6 +27,7 @@ I’m always happy to connect, exchange experiences, or just have a friendly cha
 **N.B.** Share this GitHub repo or the URL with your favorite LLM and ask it whatever you’d like about my work.
 
 ## Technical Skills
+
 <div id="cv-skills-cloud" class="skills-container" style="visibility: hidden"
      data-feed-url='{{ "/assets/skills-feed.json" | relative_url }}'
      data-skills-url='{{ "/skills/" | relative_url }}'>
@@ -51,8 +52,11 @@ I’m always happy to connect, exchange experiences, or just have a friendly cha
 <script src="{{ '/assets/js/skills-cloud.js' | relative_url }}"></script>
 
 ## Work Experience
+
 {% for post in site.experience reversed %}
+
 ### [{{ post.title }}]({{ post.url }})
+
 <em>{{ post.venue }} | {% include duration-calculator.html start_date=post.date end_date=post.end_date %}</em>
   {% if post.bullets %}
   <ul>
@@ -64,12 +68,16 @@ I’m always happy to connect, exchange experiences, or just have a friendly cha
 {% endfor %}
 
 ## Education
+
 {% for post in site.education reversed %}
+
 ### [{{ post.title }}]({{ post.url }})
+
 *{{ post.venue }} | {{ post.excerpt }}*
 {% endfor %}
 
 ## Language Skills
+
 {% assign ranked_languages = site.languages | sort: "title" | sort: "level_order" | reverse | slice: 0, 3 %}
 {% if ranked_languages.size > 0 %}
 <ul>
@@ -86,12 +94,14 @@ No language entries available yet.
 </div> -->
 
 ## Certifications, Workshops, and Awards
+
 - **Won the Carlsberg Hackathon 2020** - Carlsberg Group (*Nov 2020*)
 - Received **four certificates of honor** during bachelor's studies for maintaining a high GPA - Near East University (*Jun 2018*)
-    - *High Honour (GPA 3.64/4, 3.52/4)*
-    - *Honour (GPA 3.30/4, 3.22/4)*
+  - *High Honour (GPA 3.64/4, 3.52/4)*
+  - *Honour (GPA 3.30/4, 3.22/4)*
 {% assign latest_certifications = site.certifications | sort: "date" | reverse | slice: 0, 3 %}
 {% if latest_certifications.size > 0 %}
+
 <ul>
 {% for post in latest_certifications %}
   <li><a href="{{ post.url }}">{{ post.title }}</a> — <em>{{ post.issued_by | default: post.platform }} | {{ post.date | date: "%B %Y" }}</em></li>
@@ -106,9 +116,12 @@ No certifications entries available yet.
 </div>
 
 ## Publications
+
 {% assign latest_publications = site.publications | sort: "date" | reverse | slice: 0, 3 %}
 {% for post in latest_publications %}
+
 ### [{{ post.title }}]({{ post.url }})
+
 *{{ post.citation | default: post.excerpt | strip_newlines | truncatewords: 50 }}*
 {% endfor %}
 
@@ -117,9 +130,12 @@ No certifications entries available yet.
 </div>
 
 ## Projects
+
 {% assign latest_projects = site.projects | sort: "date" | reverse | slice: 0, 3 %}
 {% for post in latest_projects %}
+
 ### [{{ post.title }}]({{ post.url }})
+
 *{{ post.excerpt | markdownify | strip_html | strip_newlines | truncatewords: 50 }}*
 {% endfor %}
 

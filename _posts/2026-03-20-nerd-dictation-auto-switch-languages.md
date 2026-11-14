@@ -24,8 +24,9 @@ tags:
 **🤖 AI Disclosure:** For transparency, the content of this page was partially or mainly created with AI assistance tools.
 </div>
 
-# [VoxInput](https://github.com/BigRigVibeCoder/VoxInput)
- 🎙️ Offline {% include skill.html text="voice-to-text" %} dictation for {% include skill.html text="Linux" %}. {% include skill.html text="Privacy-first" %}, works in any app. Powered by {% include skill.html text="Vosk" %}/{% include skill.html text="Whisper" %}. 
+## [VoxInput](https://github.com/BigRigVibeCoder/VoxInput)
+
+ 🎙️ Offline {% include skill.html text="voice-to-text" %} dictation for {% include skill.html text="Linux" %}. {% include skill.html text="Privacy-first" %}, works in any app. Powered by {% include skill.html text="Vosk" %}/{% include skill.html text="Whisper" %}.
 
 ---
 
@@ -84,12 +85,14 @@ esac
 ### The Scripts
 
 **dictate-start** — Main script that:
+
 - Detects keyboard layout
 - Selects appropriate model
 - Starts dictation with 30-second timeout
 - Shows desktop notification
 
 **dictate-stop** — Cleanup script that:
+
 - Reads which model was used
 - Stops the dictation process
 - Types the transcribed text
@@ -145,7 +148,7 @@ In your desktop settings:
 
 ### Before
 
-```
+```bash
 1. Switch keyboard to Arabic
 2. Find and open Arabic dictation app
 3. Start dictation
@@ -157,7 +160,7 @@ In your desktop settings:
 
 ### After
 
-```
+```text
 1. Press Super+H
 2. Speak
 3. Press Super+Shift+H

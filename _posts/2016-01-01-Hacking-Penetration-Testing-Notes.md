@@ -45,10 +45,11 @@ Here's where the real work begins. These are tools I actually spent time learnin
 2. {% include skill.html text="Metasploit" %} - The exploitation framework. Industry standard.
 3. {% include skill.html text="Wireshark" %} - Packet analysis. Understand what's happening on the wire.
 4. {% include skill.html text="Burp Suite" %} - Web testing. Every web pentester needs this.
-6. {% include skill.html text="John the Ripper" %} - Password cracking. Essential for privilege escalation.
-7. {% include skill.html text="Hydra" %} - Login brute-forcing. Test weak credentials.
+5. {% include skill.html text="John the Ripper" %} - Password cracking. Essential for privilege escalation.
+6. {% include skill.html text="Hydra" %} - Login brute-forcing. Test weak credentials.
 
 ## What I Learned
+
 - Always have a lab network isolated from production
 - Document everything - you'll forget the details later
 - Python and Bash are your best friends for automation

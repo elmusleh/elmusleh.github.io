@@ -50,7 +50,7 @@ Here's my progress on the Pi—a mix of completed projects and things I'm still 
 - **Chromecast Alternative** – Stream content to my TV using RaspiCast
 - **{% include skill.html text="Kali Linux" %}** – Bootable {% include skill.html text="penetration testing" %} OS on micro-SD
 
-### Still on the Todo List 
+### Still on the Todo List
 
 - [ ] Buy a domain name and properly host the site
 - [ ] Steam Link – Stream games from my laptop to the TV via the Pi

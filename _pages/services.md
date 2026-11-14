@@ -14,4 +14,3 @@ redirect_from:
 👨‍💻 Specializing in Custom Software, Web, and Application Development, with extensive consulting experience as a Freelancer and for companies ranked within the Fortune Global 500, I help visionaries build the infrastructure of the future. From seamless integrations to robust software architecture, I’m here to ensure your project is a success.
 
 🤓 I’m passionate about solving the "unsolvable." Let’s kick things off with a free consultation to explore your ideas. Your breakthrough deserves the best tech. Message me and let’s get started!
-

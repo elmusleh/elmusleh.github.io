@@ -23,7 +23,7 @@ In this guide, I'll walk you through a streamlined process to export your librar
 
 ## 1. The Great Escape: Google Takeout
 
-The first step is getting your data out. Google Takeout is the official tool for this. 
+The first step is getting your data out. Google Takeout is the official tool for this.
 
 1. Go to [Google Takeout](https://takeout.google.com/).
 2. Select only **Google Photos**.
@@ -39,17 +39,21 @@ The first step is getting your data out. Google Takeout is the official tool for
 To fix this, we need to merge the JSON data back into the image files. There are several ways to do this, ranging from specialized tools to custom scripts.
 
 ### Option A: Specialized Tools
+
 If you prefer a GUI or a robust CLI tool, these are excellent choices:
+
 - **[Google Photos Takeout Helper](https://github.com/TheLastGimbus/GooglePhotosTakeoutHelper/blob/master/README.md):** A popular tool that organizes your photos into a clear folder structure.
 - **[Google Photos Export Organizer](https://alamantus.github.io/GooglePhotosExportOrganizer/):** Another great utility specifically designed to handle the JSON sidecar files.
 - **[ExifTool](https://exiftool.sourceforge.net/):** The industry standard for metadata manipulation. It's powerful but has a steeper learning curve.
 
 These tools typically help you:
+
 - Fix all file created and modified dates as they are organized.
 - Optionally copy all available metadata provided by Google Takeout in .json files back into the image/video files.
 - Remind you to clean up after processing.
 
 ### Option B: The DIY Python Approach
+
 For those who want a lightweight, customizable solution, I’ve used a simple Python script to update the file modification times based on the JSON `photoTakenTime`.
 
 ```python
@@ -86,11 +90,15 @@ if __name__ == "__main__":
 Once your metadata is restored, you need a strategy for organization.
 
 ### Immediate Next Steps
+
 - **Fix Sorting with Metadata:** Use a script or tool to apply JSON data from the separate sidecar files directly to the image metadata. This ensures your collection is sorted correctly by the actual date taken, not the download date.
 - **Remove Duplicates:** Google Takeout often includes "edited" versions of photos alongside the originals. Note that Google Photos doesn't remove the old edited photo; it keeps it but renames the new edited file with an additional number like `_1.jpg` at the end (and the number increments with every follow-up change). These old versions need to be handled if you want to keep only the latest edit. Run a deduplication tool (like `fdupes` or `rdfind` on Linux) to help.
 - **Handle Extra Metadata:** What about captions, notes, or comments? Consider adding these to a sidecar markdown note with a reference to the image.
+
 ### Preservation Rules
+
 When moving or editing your old photos, remember these golden rules:
+
 1. **Bulk Changes:** Use tools that preserve original timestamps unless you are explicitly trying to correct them.
 2. **Location Metadata:** If location data is missing, you can add it in bulk using tools like ExifTool before moving them to your final storage.
 3. **Avoid "Today’s Date":** Moving or editing old photos (older than today) should *always* keep the creation or modified date. Ensure your workflow doesn’t push the date to today.
@@ -98,6 +106,7 @@ When moving or editing your old photos, remember these golden rules:
 ## 4. Handling it on the Go (Mobile Apps)
 
 If you prefer to manage some of these tasks directly on your phone, here are some recommended Android apps:
+
 - **Photo EXIF Editor:** Great for viewing and modifying EXIF data.
 - **Image & Video Date Fixer:** Specifically designed to fix file dates based on metadata.
 - **Cisdem Duplicate Finder:** Helpful for identifying and removing duplicate photos on your device.
