@@ -19,3 +19,8 @@ If `.ai-sync/` is missing in this project, create it (HANDOFF.md, PROGRESS.md, P
 
 ## Post-Implementation Suggestions
 After each implementation, give the user up to 9 NEW potential improvements or next-step suggestions for this project, each with a priority percentage (how critical it is) and a plain-English what/why/how so a non-expert can judge them. Must not repeat already-done/suggested items; mention each for reference. See `~/dev/AGENTS.md` § Post-Implementation Suggestions.
+
+
+## Agent Documentation Rules
+
+When creating, finding, or updating Markdown docs for this project, follow `~/AGENTS.md` § Agent Documentation Rules: keep this file short, put topic detail in its own file with a `read_when` trigger, keep one owner per fact, search before creating a new file, and fix or delete stale docs.
