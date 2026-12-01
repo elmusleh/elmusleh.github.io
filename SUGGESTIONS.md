@@ -50,3 +50,17 @@
    How: Verify toggle state restoration on load.
    Status: ⏳ Unimplemented
    Reason Deferred: Minor polish.
+
+8. Add a GitHub Actions PR/push verification workflow for YAML front matter, local assets, and leaked-draft checks. — Priority 80% (High value) [Security]
+   What: Run a fast CI check on every push to `master` that validates `_config.yml`, collection front matter, local `/files/` and `/images/` targets, and blocks internal draft phrasing or outdated personal contact info.
+   Why: Prevents broken contact links (`elmusleh_contacts.vcf`), wrong social handles (`elmusleh` vs `el-musleh`), or internal notes from ever going live on GitHub Pages.
+   How: Add `.github/workflows/site-check.yml` running the Python validator against `_config.yml` and all Markdown collections on push and pull request.
+   Status: ⏳ Unimplemented
+   Reason Deferred: Awaiting user prioritization.
+
+9. Add real hardware photos (CareArm arm, JETANK robot, self-balancing Tumbller bench) to `_projects/`. — Priority 74% (High value) [Professionalism]
+   What: Store compressed hardware photos in `images/projects/` and embed them in the `CareArm`, `JETANK`, and `VEGA` project pages.
+   Why: Recruiters clicking from your Work Samples PDF or CV immediately see physical proof of your hands-on robotics builds alongside the technical write-ups.
+   How: Resize photos to ~1200px width in `images/projects/` and add `![caption](/images/projects/<file>.jpg)` near the top of each project page.
+   Status: ⏳ Unimplemented
+   Reason Deferred: Hardware photos are not yet stored in the repository.
