@@ -1,45 +1,27 @@
 ---
-last_agent: hermes
-timestamp: 2026-11-14
+last_agent: Antigravity
+timestamp: 2026-12-02
 status: complete
-current_phase: "Cleanup & Verification"
-current_task: "Fix lint/build baseline"
+current_phase: "2026 Robotics Portfolio Sync & Cleanup"
+current_task: "Audit, polish, verify, and commit 2026 portfolio updates and fix JETANK project URL"
 stop_reason: none
 ---
+
 ## What Was Completed
 
-- Fixed ESLint errors: declared `let` for `$header`/`$content` in collapse.js; removed unused `skillsUrl` param; switched `_main.js`/`theme.js` to module sourceType; fixed `userPref` -> `window.matchMedia`; added `fitvids` global; tightened equality operators and semicolons.
-- Fixed SCSS lint: removed duplicate declarations, normalized variable colon spacing, reverted modern color-function notation to legacy `rgba()` for Ruby Sass compatibility, configured stylelint to keep legacy color notation.
-- Fixed Markdown lint: normalized heading levels, fenced code languages, alt text, ordered list prefixes; disabled MD024 for template loops.
-- Verified Jekyll build (Docker) succeeds and `npm run lint` passes with 0 errors.
-
-## Work In Progress
-
-None.
+- Audited and polished all uncommitted 2026 portfolio changes and added missing major 2026 projects (`VEGA Urban Forestry Platform`, `Independent YouTube Playlist Manager`).
+- Fixed the missing `/projects/2026-JETANK-Autonomous-Bottle-Cap-Collector/` page and removed leaked internal draft notes from `JETANK`, `CareArm`, and `Autonomous Elevator-Riding Robot`.
+- Embedded real Gazebo Harmonic simulation and ROS 2 mission state-machine figures (`images/projects/simulation-upper-floor.png`, `images/projects/simple-mission-state-machine.png`) on the elevator robot page.
+- Fixed broken LinkedIn handle (`elmusleh` -> `el-musleh`) in `_config.yml`, fixed broken vCard link (`elmusleh_contacts.vcf` -> `el-musleh_contacts.vcf`) in `_pages/about.md`, updated vCard details (email, Cham address, title), and synced the latest English CV PDF (`files/misc/Mohammad_El_Musleh_enCV.pdf`).
+- Deduplicated bullets across `_experience/` (Bosch, ALTEN, NEVS, Freelancer), fixed NEVS's broken report link, removed stray `.NET` lines from `_publications/`, and removed unused `talkmap*` / `simple-debug.html` / duplicate `Workshop_ORCE.md` files.
+- Verified all 67 markdown files + `_config.yml` for valid YAML front matter, 0 broken local assets/files, and 0 stale/leaked text.
 
 ## Next Steps
 
-1. Commit the cleanup changes in logical groups.
-2. Proceed with planned improvements/content updates on clean ground.
-
-## Files Modified/Created
-
-- assets/js/_main.js, collapse.js, skills-page.js, .eslintrc.json
-- _sass/** (dedup + color notation revert), .stylelintrc.json
-- _pages/certifications.md, _posts/* (markdown fixes), .markdownlint.json
-- package.json (lint:scss glob)
-
-## Blockers
-
-None.
-
-## Key Decisions
-
-- Kept legacy `rgba()` color notation because Jekyll's Ruby Sass 3.7.4 cannot parse modern `rgb(... / ...)` syntax.
-- Disabled stylelint `value-keyword-case` and `scss/at-extend-no-missing-placeholder` to avoid false positives on vendored theme files.
+- Ensure `master` is pushed to `origin/master` so GitHub Pages publishes `/projects/2026-JETANK-Autonomous-Bottle-Cap-Collector/` and all updated pages live.
+- Optionally verify live URLs with `npm run audit:links` once GitHub Pages finishes rebuilding.
 
 ## Build Status
 
-- Docker image build: PASS
-- Jekyll build: PASS (4.9s)
-- npm run lint: PASS (0 errors)
+- YAML, front-matter, local asset & content verification across 67 markdown files: PASS
+- Git working tree: clean after commit

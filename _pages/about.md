@@ -2,7 +2,7 @@
 permalink: /
 title: "About me"
 author_profile: true
-description: "C#/C++ (Embedded) Software Engineer | Leveraging \"Vibe Coding\" to build scalable industrial solutions."
+description: "Software Engineer | Robotics Master's Student — industrial firmware, embedded systems, and autonomous robotics."
 redirect_from: 
   - /about/
   - /about.html
@@ -14,15 +14,15 @@ redirect_from:
 
 <div class="cv-download-links">
   <a href="{{ base_path }}/files/misc/Mohammad_El_Musleh_enCV.pdf" class="btn btn--info">🔽 Download CV as PDF</a>
-  <a href="{{ base_path }}/files/misc/elmusleh_contacts.vcf" class="btn btn--info">🔽 Download my contact information (vcf)</a>
+  <a href="{{ base_path }}/files/misc/el-musleh_contacts.vcf" class="btn btn--info">🔽 Download my contact information (vcf)</a>
   <a href="https://calendly.com/mohammadmusleh3/30min" class="btn btn--info">🗓️ Schedule a 30-minute meeting</a>
 </div>
 <br>
-Hi 👋, I’m Mohammad. I build software that bridges the gap between hardware and intelligent automation, bringing 4+ years of experience in developing and optimizing solutions across industrial automation and service tools. Skilled in C#, C++, and C, I focus on building scalable applications using clean architecture, robust testing, and clean code practices.
+Hi 👋, I’m Mohammad. I am a software engineer with nearly four years of industrial experience in C#, C++, and embedded systems (Bosch Thermoteknik AB and ALTEN GmbH), currently pursuing an M.Eng. in Intelligent Robotics at Deggendorf Institute of Technology after an M.Sc. in Embedded Systems at Uppsala University.
 
-I’m a firm believer in "Vibe Coding" and AI-assisted development to boost productivity and gain rapid access to knowledge. By moving beyond the traditional “Google everything” mindset, I can prioritize architectural integrity and high-level problem solving. For this reason, I practice with AI to articulate requirements clearly enough to minimize the need for follow-up prompts.
+My work focuses on bridging hardware and software layers—from production firmware-update and CAN diagnostic tooling used by 100+ service technicians across Europe to hands-on robotics, real-time control, and AI-assisted engineering workflows backed by automated testing and CI/CD.
 
-I’m always happy to connect, exchange experiences, or just have a friendly chat about tech, work, or the future of engineering.
+I’m always happy to connect, exchange experiences, or discuss robotics, embedded systems, and software engineering.
 
 **N.B.** Share this GitHub repo or the URL with your favorite LLM and ask it whatever you’d like about my work.
 
@@ -95,13 +95,20 @@ No language entries available yet.
 
 ## Certifications, Workshops, and Awards
 
-- **Won the Carlsberg Hackathon 2020** - Carlsberg Group (*Nov 2020*)
-- Received **four certificates of honor** during bachelor's studies for maintaining a high GPA - Near East University (*Jun 2018*)
-  - *High Honour (GPA 3.64/4, 3.52/4)*
-  - *Honour (GPA 3.30/4, 3.22/4)*
-{% assign latest_certifications = site.certifications | sort: "date" | reverse | slice: 0, 3 %}
-{% if latest_certifications.size > 0 %}
+### Hackathon Awards
+- **1st Place: BYOD Smart Automation Hackathon** — IAA Transportation / prototype.club (*Sep 2026*)
+- **1st Place: AI & Robotics Hackathon (Smart Robotics Track)** — Hacklab Berlin (*Jun 2026*)
+- **3rd Place: SmartRegion Track (Black Forest Hackathon)** — BadenCampus / Nagarro (*May 2026*)
+- **1st Place: Carlsberg Hackathon** — Carlsberg Group (*Nov 2020*)
 
+### Academic Honors
+- **Four Certificates of Honor** during bachelor's studies for maintaining a high GPA — Near East University (*Jun 2018*)
+  - High Honour (GPA 3.64/4, 3.52/4)
+  - Honour (GPA 3.30/4, 3.22/4)
+
+### Certifications & Workshops
+{% assign latest_certifications = site.certifications | sort: "date" | reverse | slice: 0, 5 %}
+{% if latest_certifications.size > 0 %}
 <ul>
 {% for post in latest_certifications %}
   <li><a href="{{ post.url }}">{{ post.title }}</a> — <em>{{ post.issued_by | default: post.platform }} | {{ post.date | date: "%B %Y" }}</em></li>
@@ -131,7 +138,7 @@ No certifications entries available yet.
 
 ## Projects
 
-{% assign latest_projects = site.projects | sort: "date" | reverse | slice: 0, 3 %}
+{% assign latest_projects = site.projects | sort: "date" | reverse | slice: 0, 6 %}
 {% for post in latest_projects %}
 
 ### [{{ post.title }}]({{ post.url }})

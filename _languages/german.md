@@ -1,10 +1,10 @@
 ---
 title: "German"
 collection: languages
-proficiency: "Intermediate"
+proficiency: "B1+ (working toward B2)"
 level_order: 1
 date: 2020-01-01
-excerpt: "Intermediate German proficiency for workplace and daily-life communication."
+excerpt: "B1+ proficiency, actively working toward B2 for professional workplace communication in Germany."
 tags: [German, Workplace Communication]
 ---
 

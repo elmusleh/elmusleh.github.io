@@ -1,12 +1,10 @@
 BEGIN:VCARD
 VERSION:3.0
-FN:Mohammad El Musleh
+FN:Mohammad El-Musleh
 N:El-Musleh;Mohammad;;Mr.;
-EMAIL;TYPE=INTERNET;TYPE=WORK:mohammad.elmusleh@outlook.com
-TEL;TYPE=CELL:+49 1515 4335366
-ADR;TYPE=WORK:;;Kirchheimer str. 40;Wernau;;73249;DE;Kirchheimer str. 40\n7
- 3249 Wernau\nDE
-TITLE:Software Developer
-item1.URL:https\://www.elmusleh.github.io
-item1.X-ABLabel:Website
+EMAIL;TYPE=INTERNET;TYPE=WORK:elmusleh.mohammad@gmail.com
+TEL;TYPE=CELL:+49 151 54335366
+ADR;TYPE=WORK:;;;Cham;Bavaria;93413;Germany
+TITLE:Software Engineer | Robotics Master's Student
+URL:https://elmusleh.github.io
 END:VCARD

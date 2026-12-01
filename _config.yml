@@ -26,11 +26,11 @@ author:
   avatar           : "profile.png"
   name             : "Mohammad El-Musleh"
   pronouns         : # "He/Him"  
-  bio              : "(Embedded) Software Engineer"
-  location         : "Germany"
+  bio              : "Software Engineer | Robotics Master's Student"
+  location         : "Cham, Bavaria, Germany (relocatable)"
   employer         : # Name of the company or the institution
   uri              : #"elmusleh.site"
-  email            : "mohammad.elmusleh@outlook.com" 
+  email            : "elmusleh.mohammad@gmail.com" 
 
   # Academic websites
   academia         : "https://uppsala.academia.edu/elmusleh"
@@ -63,7 +63,7 @@ author:
   keybase          : # Username
   instagram        : mohammad.elmusleh
   lastfm           : # Username
-  linkedin         : elmusleh
+  linkedin         : el-musleh
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -141,14 +141,14 @@ facebook:
   app_id                 :
   publisher              :
 og_image                 :  "/images/profile.png" # Social media default site image
-og_description           :  "All about me and my work in AI, embedded systems, and software development."  # Social media default site image description
+og_description           :  "Mohammad El-Musleh — Software Engineer & Robotics Master's Student. Industrial firmware, embedded systems, and autonomous robotics."  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
   type                   : "Person" # Person or Organization (defaults to Person)
   name                   : "Mohammad El-Musleh" # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
-    - "https://linkedin.com/in/elmusleh"
+    - "https://www.linkedin.com/in/el-musleh/"
     - "https://github.com/elmusleh"
     - "https://scholar.google.com/citations?user=eAdur28AAAAJ"
     - "https://orcid.org/0000-0001-6424-2277"
@@ -157,7 +157,7 @@ social:
     - "https://www.youtube.com/@elmusleh"
     - "https://www.xing.com/profile/Mohammad_ElMusleh074362"
     - "https://instagram.com/mohammad.elmusleh"
-    - "https://www.elmusleh.github.io"
+    - "https://elmusleh.github.io"
     - "https://www.facebook.com/mohammad.elmusleh"
     - "https://www.stackoverflow.com/users/5859682/elmusleh"
     - "https://uppsala.academia.edu/elmusleh"

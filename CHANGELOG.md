@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02
+
+- **Projects & Visuals**: added and polished 2026 project pages (`CareArm`, `JETANK`, `Autonomous Elevator-Riding Robot` with Gazebo simulation & ROS 2 state-machine figures, `TurtleBot3 AutoRace`, `VEGA Urban Forestry Platform`, and `Independent YouTube Playlist Manager`), fixing the missing `/projects/2026-JETANK-Autonomous-Bottle-Cap-Collector/` page and removing leaked draft notes.
+- **Profile, Experience & Education**: added DIT M.Eng. Intelligent Robotics, updated Google AI Professional Certificate and Eclipse XFSC ORCE workshop entries (removing duplicate `Workshop_ORCE.md`), refreshed Bosch/ALTEN/NEVS/Freelance entries (removing duplicate bullet blocks and fixing NEVS thesis link), updated German to B1+, and cleaned stray lines from publication summaries.
+- **Contact & Assets**: fixed LinkedIn handle (`el-musleh`) in `_config.yml`, fixed broken contact card link (`el-musleh_contacts.vcf`) and refreshed vCard details (email, Cham address, title), updated `files/misc/Mohammad_El_Musleh_enCV.pdf` to the latest CV, and removed unused AcademicPages `talkmap*` / `simple-debug.html` files.
+
 ## 2026-11-14
 
 - Baseline cleanup: fixed ESLint, Stylelint, and Markdownlint errors; verified Jekyll build.
