@@ -57,7 +57,7 @@ I’m always happy to connect, exchange experiences, or discuss robotics, embedd
 
 ### [{{ post.title }}]({{ post.url }})
 
-<em>{{ post.venue }} | {% include duration-calculator.html start_date=post.date end_date=post.end_date %}</em>
+<p><em>{{ post.venue }} | {% include duration-calculator.html start_date=post.date end_date=post.end_date %}</em></p>
   {% if post.bullets %}
   <ul>
     {% for bullet in post.bullets %}
@@ -73,7 +73,7 @@ I’m always happy to connect, exchange experiences, or discuss robotics, embedd
 
 ### [{{ post.title }}]({{ post.url }})
 
-*{{ post.venue }} | {{ post.excerpt }}*
+<p><em>{{ post.venue }} | {{ post.excerpt | strip_html | strip_newlines }}</em></p>
 {% endfor %}
 
 ## Language Skills
@@ -138,7 +138,7 @@ No certifications entries available yet.
 
 ## Projects
 
-{% assign latest_projects = site.projects | sort: "date" | reverse | slice: 0, 6 %}
+{% assign latest_projects = site.projects | sort: "date" | reverse | slice: 0, 3 %}
 {% for post in latest_projects %}
 
 ### [{{ post.title }}]({{ post.url }})
