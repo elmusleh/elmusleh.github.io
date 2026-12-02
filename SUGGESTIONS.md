@@ -64,3 +64,38 @@
    How: Resize photos to ~1200px width in `images/projects/` and add `![caption](/images/projects/<file>.jpg)` near the top of each project page.
    Status: ⏳ Unimplemented
    Reason Deferred: Hardware photos are not yet stored in the repository.
+
+10. Trim personal social links (Facebook, Instagram, Goodreads) from the portfolio sidebar. — Priority 68% (Nice to have) [Professionalism]
+    What: Keep only professional/academic links (Email, GitHub, LinkedIn, Google Scholar, ORCID, YouTube, XING) in `_config.yml`'s `author` block.
+    Why: Keeps the sidebar compact so visitors never need to scroll vertically to reach GitHub/LinkedIn and focuses recruiter attention on engineering profiles.
+    How: Comment out `facebook`, `goodreads`, and `instagram` under `author:` in `_config.yml`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Personal preference — awaiting user confirmation on which social accounts to keep public.
+
+11. Expose `Projects`, `Publications`, and `Skills` links in the top header navigation (`_data/navigation.yml`). — Priority 72% (High value) [Professionalism]
+    What: Uncomment `Projects`, `Publications`, and `Skills` in `_data/navigation.yml` next to `Blog Posts`.
+    Why: Currently only `Blog Posts` appears in the top bar; visitors reading a project or publication cannot jump straight to `/projects/` or `/skills/` without returning to the homepage.
+    How: Add `Projects` (`/projects/`), `Publications` (`/publications/`), and `Skills` (`/skills/`) under `main:` in `_data/navigation.yml`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Kept existing minimal header nav until user confirms desired top-bar links.
+
+12. Automate `scripts/generate_skills_feed.py` via a GitHub Actions workflow or pre-commit hook. — Priority 76% (High value) [Best practices]
+    What: Run `python3 scripts/generate_skills_feed.py` automatically whenever `_projects/`, `_experience/`, `_education/`, or `_publications/` change.
+    Why: Prevents `assets/skills-feed.json` from ever going stale again when a new project or role is added.
+    How: Add a pre-commit check or CI step that runs `generate_skills_feed.py` and fails if `git diff -- assets/skills-feed.json` is non-empty.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Awaiting user prioritization of CI workflows for the site.
+
+13. Curate or archive off-brand 2017 Udemy hacking/Photoshop & soft-skill entries in `_certifications/`. — Priority 65% (Nice to have) [Professionalism]
+    What: Move 2017 courses (`Photoshop`, `Trojans`, `WiFi Hacking`, `Success`, `Preparation for Job Interviews`) out of the active `_certifications/` list or add a `featured: true` filter on `/certifications/`.
+    Why: Keeps `/certifications/` laser-focused on robotics, embedded systems, C/C++/C#, and AI credentials when recruiters click "View all certifications & workshops".
+    How: Add `featured: true` to engineering certifications or archive older non-engineering entries in `_drafts/`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Kept full historical archive intact per "complete profile" goal unless user wants older certs hidden.
+
+14. Add dedicated award pages for the 2026 IAA Transportation and Hacklab Berlin 1st-place wins in `_certifications/`. — Priority 62% (Nice to have) [Professionalism]
+    What: Create `_certifications/2026-09-20-iaa-transportation-hackathon.md` and `2026-06-15-ai-robotics-hackathon-berlin.md` (`type: award`) with certificate images/links.
+    Why: Right now `/certifications/` shows Carlsberg (2020) and Black Forest (May 2026) under Awards, but is missing your two newest 1st-place hackathon wins.
+    How: Add the two Markdown files mirroring `2026-05-10-black-forest-hackathon.md` and commit any public certificate PDFs/images to `files/certifications/award/`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Public certificate files for those two wins are not yet stored under `files/certifications/award/`.
