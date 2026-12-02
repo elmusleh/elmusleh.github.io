@@ -4,7 +4,8 @@ excerpt: "A 7+1 DOF robot arm (ST3215 servos) that brings food to a user's mouth
 collection: projects
 date: 2026-11-22
 authors: ["Mohammad El Musleh"]
-tags: ["AprilTag", "Claude", "Computer Vision", "LLM", "MCP", "MediaPipe", "OpenCV", "Python", "Robot Arm", "Unit Testing"]---
+tags: ["AprilTag", "Claude", "Computer Vision", "LLM", "MCP", "MediaPipe", "OpenCV", "Python", "Robot Arm", "Unit Testing"]
+---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** This project write-up was drafted with AI assistance and reviewed by me for accuracy.

@@ -10,7 +10,8 @@ issued_by: "Google"
 platform: "Coursera Inc"
 verification_url: "https://www.credly.com/badges/2dc4dfa1-923b-440c-9a57-6da5173d830c"
 excerpt: "Professional certificate covering AI fundamentals, machine learning, neural networks, and practical AI applications."
-tags: ["AI-Assisted Development", "Generative AI", "LLM", "Machine Learning", "Prompt Engineering"]---
+tags: ["AI-Assisted Development", "Generative AI", "LLM", "Machine Learning", "Prompt Engineering"]
+---
 
 This professional certificate provides comprehensive training in Artificial Intelligence, covering foundational concepts through practical applications. The program is designed for professionals seeking to integrate AI into their workflows and products.
 

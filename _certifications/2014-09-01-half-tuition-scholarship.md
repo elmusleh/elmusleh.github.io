@@ -8,7 +8,8 @@ category: "Professional & Other Skills"
 date: 2014-09-01
 issued_by: "Near East University, Nicosia, Cyprus"
 excerpt: "50% tuition-fee reduction granted for international students across the B.Sc. in Computer Engineering program (Sep 2014 – Jun 2018)."
-tags: []---
+tags: []
+---
 
 Received a 50% tuition-fee reduction for international students covering the Bachelor of Science in Computer Engineering program at Near East University (Sep 2014 – Jun 2018).
 

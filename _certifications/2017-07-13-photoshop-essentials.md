@@ -10,7 +10,8 @@ issued_by: "Instructor HU Shahir"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/Adobe and Design/Abode Photoshop.pdf"
 excerpt: "Essential Photoshop course covering the 10 fundamental skills every Photoshop user must know for professional image editing and design."
-tags: ["Photoshop"]---
+tags: ["Photoshop"]
+---
 
 This certification demonstrates proficiency in essential Photoshop skills, focusing on the 10 fundamental techniques that every Photoshop user must master for professional image editing and graphic design work.
 

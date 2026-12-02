@@ -10,7 +10,8 @@ issued_by: "Hacklab Berlin"
 platform: "Berlin, Germany"
 verification_url: "https://www.linkedin.com/in/el-musleh/overlay/Honor/2124303446/treasury/?profileId=ACoAAF-j5zcBGEzzXS0D63JBSUh53jOG_Imrlj0"
 excerpt: "Won 1st Place in the Smart Robotics Track at the AI & Robotics Hackathon Berlin (Jun 2026), leading the JETANK tracked robot and 4-DOF arm team."
-tags: ["Autonomous Navigation", "Computer Vision", "MuJoCo", "NVIDIA Jetson", "PID Control", "Python", "Robot Arm", "State Machine"]---
+tags: ["Autonomous Navigation", "Computer Vision", "MuJoCo", "NVIDIA Jetson", "PID Control", "Python", "Robot Arm", "State Machine"]
+---
 
 Won **1st Place in the Smart Robotics Track** at the **AI & Robotics Hackathon Berlin** (Hacklab Berlin, June 2026).
 

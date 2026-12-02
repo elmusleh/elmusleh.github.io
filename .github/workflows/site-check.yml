@@ -47,14 +47,15 @@ jobs:
           feed = json.load(open('assets/skills-feed.json', encoding='utf-8'))
           assert len(feed) > 0, 'Empty skills feed'
 
-          for folder in ['_projects', '_experience', '_education', '_certifications', '_languages', '_publications', '_pages']:
+          jekyll_fm = re.compile(r'\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)', re.DOTALL)
+          for folder in ['_projects', '_experience', '_education', '_certifications', '_languages', '_publications', '_pages', '_posts']:
               for path in sorted(glob.glob(f'{folder}/*.md')):
                   raw = open(path, 'rb').read()
                   assert raw.endswith(b'\n'), f'Missing trailing newline: {path}'
                   txt = raw.decode('utf-8')
-                  parts = txt.split('---', 2)
-                  assert len(parts) == 3 and parts[0] == '', f'Bad front matter: {path}'
-                  fm = yaml.safe_load(parts[1])
+                  m = jekyll_fm.match(txt)
+                  assert m, f'Invalid Jekyll front matter delimiters (check --- on its own line): {path}'
+                  fm = yaml.safe_load(m.group(1))
                   assert isinstance(fm, dict) and 'title' in fm, f'Missing title: {path}'
                   for m in re.finditer(r'!\[[^\]]*\]\((/[^)]+)\)', txt):
                       rel = urllib.parse.unquote(m.group(1).lstrip('/'))

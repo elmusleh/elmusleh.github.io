@@ -8,9 +8,10 @@ category: "Awards"
 date: 2020-11-27
 issued_by: "Carlsberg Group, Denmark"
 platform: "Online"
-verification_url: "{{ base_path }}/files/certifications/award/Carlsberg's Hackathon.pdf"
+verification_url: "{{ base_path }}/files/certifications/award/Carlsberg%E2%80%99s%20Hackathon.pdf"
 excerpt: "Won first place in the Carlsberg Hackathon 2020, developing an innovative solution for the brewing industry."
-tags: []---
+tags: []
+---
 
 This award recognizes outstanding achievement in the Carlsberg Hackathon 2020, where our team developed an innovative solution addressing key challenges in the brewing industry. The competition brought together talented developers and innovators to create impactful solutions.
 

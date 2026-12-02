@@ -4,7 +4,8 @@ excerpt: "Built at VEGA-HackXplore Hackathon (Karlsruhe, Jun 2026). Battery-awar
 collection: projects
 date: 2026-06-21
 authors: ["Mohammad El Musleh"]
-tags: ["C++", "Embedded Systems", "ESP32", "Flask", "Python", "React", "REST API", "SQLite"]---
+tags: ["C++", "Embedded Systems", "ESP32", "Flask", "Python", "React", "REST API", "SQLite"]
+---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** This project write-up was drafted with AI assistance and reviewed by me for accuracy.

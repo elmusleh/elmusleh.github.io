@@ -5,7 +5,8 @@ collection: projects
 date: 2020-09-01
 # paperurl: ""
 authors: ["Mohammad El Musleh"]
-tags: ["ARM Cortex-M", "C", "C++", "Control Systems", "Embedded Systems", "FreeRTOS", "Keil μVision", "MATLAB", "MIL/HIL Testing", "Model-Based Design", "Simulink", "State Machine", "STM32"]---
+tags: ["ARM Cortex-M", "C", "C++", "Control Systems", "Embedded Systems", "FreeRTOS", "Keil μVision", "MATLAB", "MIL/HIL Testing", "Model-Based Design", "Simulink", "State Machine", "STM32"]
+---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** For transparency, the content of this page was partially or mainly created with AI assistance tools.

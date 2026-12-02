@@ -71,3 +71,38 @@
     How: Add a compact `@media print` block at the bottom of `assets/css/main.scss`.
     Status: ⏳ Unimplemented
     Reason Deferred: Minor polish; awaiting user prioritization.
+
+11. Run a real `bundle exec jekyll build` step inside `.github/workflows/site-check.yml`. — Priority 88% (High value) [Best practices]
+    What: Compile the actual Jekyll site (Markdown, Liquid templates, and Ruby Sass) inside GitHub Actions on every push and PR.
+    Why: Catches Kramdown parsing glitches, broken Liquid tags, or Sass compilation errors before GitHub Pages deploys — preventing raw-Markdown outages permanently.
+    How: Add a `ruby/setup-ruby` step with `bundler-cache: true` and `bundle exec jekyll build` to `.github/workflows/site-check.yml`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Awaiting user prioritization.
+
+12. Add a local `.githooks/pre-commit` gate for front matter, skills feed, and JS link tests. — Priority 76% (High value) [Best practices]
+    What: Automatically run front-matter validation, `generate_skills_feed.py --check`, and `test_skills_links.mjs` right before each commit.
+    Why: Stops malformed front matter or stale `skills-feed.json` from ever entering git history or being pushed.
+    How: Add a `.githooks/pre-commit` script invoking those checks and activate it via `git config core.hooksPath .githooks`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Awaiting user prioritization.
+
+13. Sync `/skills/` search query and collection filter with URL parameters (`?q=...&type=...`). — Priority 64% (Nice to have) [Professionalism]
+    What: Reflect the active search text and selected section filter pill in the browser URL via `history.replaceState`.
+    Why: Lets you share pre-filtered skill views directly with recruiters and preserves filters when navigating back from a project page.
+    How: Parse `q` and `type` params on page load in `assets/js/skills-page.js` and update `window.history.replaceState` inside `applyFilters()`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Awaiting user prioritization.
+
+14. Add a Content Security Policy (CSP) meta tag in `_includes/head/custom.html`. — Priority 60% (Nice to have) [Security]
+    What: Restrict which script, style, font, and frame origins the browser is allowed to load on the portfolio.
+    Why: Hardens the static site against accidental third-party script injection or mixed-content regressions.
+    How: Add a `<meta http-equiv="Content-Security-Policy" ...>` tag allowing `'self'` plus known embeds (Font Awesome, MathJax, Utterances) and check browser console for zero violations.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Awaiting user prioritization.
+
+15. Add automated WCAG color-contrast checks for both light and dark modes in CI. — Priority 58% (Nice to have) [Best practices]
+    What: Run an automated audit checking text, border, and button contrast ratios in both light mode and `data-theme="dark"`.
+    Why: Prevents future CSS edits from silently introducing low-contrast UI states in either color scheme.
+    How: Add a Playwright/axe or Lighthouse CI step that toggles `data-theme="dark"` and verifies `/`, `/skills/`, `/projects/`, and `/certifications/`.
+    Status: ⏳ Unimplemented
+    Reason Deferred: Awaiting user prioritization.

@@ -10,7 +10,8 @@ issued_by: "IAA Transportation / prototype.club"
 platform: "Hanover, Germany"
 verification_url: "https://www.linkedin.com/in/el-musleh/details/honors/"
 excerpt: "Won 1st Place in the BYOD Smart Automation Hackathon at IAA TRANSPORTATION 2026 in Hanover (15–20 Sep 2026)."
-tags: ["AI-Assisted Development", "Python"]---
+tags: ["AI-Assisted Development", "Python"]
+---
 
 Won **1st Place** in the **BYOD Smart Automation Hackathon** organized by **prototype.club** at **IAA TRANSPORTATION** in Hanover, Germany (September 2026).
 

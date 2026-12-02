@@ -4,7 +4,8 @@ excerpt: "1st place, AI & Robotics Hackathon Berlin (Jun 2026). Tracked mobile r
 collection: projects
 date: 2026-06-15
 authors: ["Mohammad El Musleh"]
-tags: ["Autonomous Navigation", "Computer Vision", "MuJoCo", "NVIDIA Jetson", "PID Control", "Python", "Robot Arm", "State Machine"]---
+tags: ["Autonomous Navigation", "Computer Vision", "MuJoCo", "NVIDIA Jetson", "PID Control", "Python", "Robot Arm", "State Machine"]
+---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** This project write-up was drafted with AI assistance and reviewed by me for accuracy.

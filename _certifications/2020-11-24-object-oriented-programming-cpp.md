@@ -10,7 +10,8 @@ issued_by: "Piroz Amin"
 platform: "Coursera Inc"
 verification_url: "{{ base_path }}/files/certifications/C++/Learn Object Oriented Programming With C++.pdf"
 excerpt: "Comprehensive course on object-oriented programming principles and practices using C++ as the primary language."
-tags: ["C++", "OOP"]---
+tags: ["C++", "OOP"]
+---
 
 This certification provides comprehensive knowledge of object-oriented programming principles and their practical implementation using C++. The course covers both theoretical foundations and hands-on application of OOP concepts.
 

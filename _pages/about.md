@@ -45,13 +45,13 @@ My work sits where software meets real hardware—from production firmware-updat
 ### [{{ post.title }}]({{ post.url }})
 
 <p><em>{{ post.venue }} | {% include duration-calculator.html start_date=post.date end_date=post.end_date %}</em></p>
-  {% if post.bullets %}
-  <ul>
-    {% for bullet in post.bullets %}
-      <li>{{ bullet }}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
+{% if post.bullets %}
+<ul>
+{% for bullet in post.bullets %}
+  <li>{{ bullet }}</li>
+{% endfor %}
+</ul>
+{% endif %}
 {% endfor %}
 
 ## Education
@@ -61,13 +61,13 @@ My work sits where software meets real hardware—from production firmware-updat
 ### [{{ post.title }}]({{ post.url }})
 
 <p><em>{{ post.venue }} | {{ post.excerpt | strip_html | strip_newlines }}</em></p>
-  {% if post.bullets %}
-  <ul>
-    {% for bullet in post.bullets %}
-      <li>{{ bullet }}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
+{% if post.bullets %}
+<ul>
+{% for bullet in post.bullets %}
+  <li>{{ bullet }}</li>
+{% endfor %}
+</ul>
+{% endif %}
 {% endfor %}
 
 ## Language Skills

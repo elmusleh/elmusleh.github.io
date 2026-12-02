@@ -8,7 +8,8 @@ category: "Awards"
 date: 2018-06-01
 issued_by: "Near East University, Nicosia, Cyprus"
 excerpt: "Received four certificates of honor during bachelor's studies for maintaining a high GPA throughout the program."
-tags: []---
+tags: []
+---
 
 These certificates of honor were awarded during the Bachelor of Science in Computer Engineering program at Near East University, recognizing consistent academic excellence across multiple semesters.
 

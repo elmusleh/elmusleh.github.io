@@ -10,7 +10,8 @@ issued_by: "Dianna Eckford"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/HIWX2AGD0C98"
 excerpt: "Comprehensive job interview preparation course covering technical and behavioral interview techniques, resume building, and career advancement strategies."
-tags: []---
+tags: []
+---
 
 This certification provides comprehensive training for job interview success, covering all aspects of the interview process from preparation to follow-up. The course focuses on both technical and behavioral interview techniques.
 

@@ -9,7 +9,8 @@ paperurl: "https://www.diva-portal.org/smash/get/diva2:1503406/FULLTEXT01.pdf"
 citation: "El Musleh, M. (2020). Transformation of UML State Machine Diagram into Graph Database to Generate Test Cases (Master's Thesis, Uppsala University & NEVS AB)."
 bibtexurl: "/files/publications/2020/bibtex-ElMusleh2020UML.bib"
 authors: ["Mohammad El Musleh"]
-tags: ["GraphQL", "Neo4j", "Python", "React", "Requirements Traceability", "State Machine", "UML", "Unit Testing"]---
+tags: ["GraphQL", "Neo4j", "Python", "React", "Requirements Traceability", "State Machine", "UML", "Unit Testing"]
+---
 
 Manual software test design is costly, time-consuming, and heavily dependent on individual test engineers. This Master's thesis—completed at Uppsala University in collaboration with **NEVS AB**—introduces a structured approach to transform {% include skill.html text="UML" %} behavioral {% include skill.html text="State Machine" %} diagrams into a {% include skill.html text="Neo4j" %} graph database and automatically generate test cases from requirement specifications.
 

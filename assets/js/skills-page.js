@@ -289,10 +289,6 @@
             // Add back button
             var backBtn = createBackButton(skillsUrl);
             container.appendChild(backBtn);
-            
-            // Add filtered header
-            var header = createSkillHeader(matchedKey, true);
-            container.appendChild(header);
           } else {
             showNoResults(container, activeTag, skillsUrl);
             return;
@@ -304,52 +300,88 @@
           return;
         }
 
-        // Add live search/filter bar when viewing the full skills matrix
+        // Add unified search + collection filter toolbar when viewing the full skills matrix
         var sections = [];
-        var countLabel = null;
+        var statBadge = null;
         var emptyFilterMsg = null;
+        var activeCollection = 'All';
+        var currentQuery = '';
+
+        function applyFilters() {
+          var q = currentQuery.trim().toLowerCase();
+          var visible = 0;
+
+          sections.forEach(function(entry) {
+            var matchesCol = activeCollection === 'All' || entry.collections.has(activeCollection);
+            var matchesQuery = !q || entry.searchText.indexOf(q) !== -1;
+            var show = matchesCol && matchesQuery;
+            entry.element.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+
+          if (statBadge) {
+            statBadge.textContent = (q || activeCollection !== 'All')
+              ? visible + ' / ' + sections.length + ' skills'
+              : sections.length + ' skills';
+          }
+          if (emptyFilterMsg) {
+            emptyFilterMsg.style.display = visible === 0 ? '' : 'none';
+          }
+        }
 
         if (!isFiltered) {
-          var searchControls = createSearchControls(keysToRender.length, function(query) {
-            var q = query.trim().toLowerCase();
-            var visible = 0;
-
-            sections.forEach(function(entry) {
-              var matches = !q || entry.searchText.indexOf(q) !== -1;
-              entry.element.style.display = matches ? '' : 'none';
-              if (matches) visible++;
+          var collectionOrder = ['All', 'Project', 'Experience', 'Education', 'Publication', 'Certification', 'Blog'];
+          var presentCollections = new Set(['All']);
+          keysToRender.forEach(function(skill) {
+            map[skill].forEach(function(item) {
+              if (item.collection) presentCollections.add(item.collection);
             });
-
-            if (countLabel) {
-              countLabel.textContent = q
-                ? 'Showing ' + visible + ' of ' + sections.length + ' technical skills'
-                : sections.length + ' technical skills indexed across portfolio pages';
-            }
-            if (emptyFilterMsg) {
-              emptyFilterMsg.style.display = visible === 0 ? '' : 'none';
-            }
           });
-          container.appendChild(searchControls.wrapper);
-          countLabel = searchControls.countLabel;
+          var availableCollections = collectionOrder.filter(function(c) { return presentCollections.has(c); });
 
-          emptyFilterMsg = document.createElement('p');
+          var searchControls = createSearchControls(
+            keysToRender.length,
+            availableCollections,
+            function(query) {
+              currentQuery = query;
+              applyFilters();
+            },
+            function(col) {
+              activeCollection = col;
+              applyFilters();
+            }
+          );
+          container.appendChild(searchControls.wrapper);
+          statBadge = searchControls.statBadge;
+
+          emptyFilterMsg = document.createElement('div');
           emptyFilterMsg.className = 'skills-filter-empty';
           emptyFilterMsg.style.display = 'none';
-          emptyFilterMsg.textContent = 'No skills or pages match your filter.';
+          emptyFilterMsg.appendChild(document.createTextNode('No technical skills match the current filter.'));
+          var resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'skills-filter-empty__reset';
+          resetBtn.textContent = 'Reset';
+          resetBtn.addEventListener('click', function() {
+            searchControls.reset();
+          });
+          emptyFilterMsg.appendChild(resetBtn);
           container.appendChild(emptyFilterMsg);
         }
 
         // Render each skill section
         keysToRender.forEach(function(skill) {
           var items = map[skill];
-          var section = createSkillSection(skill, items, !isFiltered);
+          var section = createSkillSection(skill, items, true, isFiltered);
           container.appendChild(section);
 
           if (!isFiltered) {
+            var cols = new Set();
             var haystack = [skill].concat(items.map(function(item) {
+              if (item.collection) cols.add(item.collection);
               return (item.title || '') + ' ' + (item.venue || '') + ' ' + (item.collection || '');
             })).join(' ').toLowerCase();
-            sections.push({ element: section, searchText: haystack });
+            sections.push({ element: section, searchText: haystack, collections: cols });
           }
         });
         
@@ -454,14 +486,13 @@
      * @param {boolean} showTitle - Whether to show title
      * @returns {HTMLElement} - Skill section element
      */
-    function createSkillSection(skillName, items, showTitle) {
+    function createSkillSection(skillName, items, showTitle, isFiltered) {
       var section = document.createElement('div');
       section.className = 'skill-section';
       section.setAttribute('role', 'region');
-      section.setAttribute('aria-labelledby', showTitle ? 'skill-' + encodeURIComponent(skillName) : null);
-
       if (showTitle) {
-        var title = createSkillHeader(skillName, false);
+        section.setAttribute('aria-labelledby', 'skill-' + encodeURIComponent(skillName));
+        var title = createSkillHeader(skillName, !!isFiltered, items.length);
         section.appendChild(title);
       }
 
@@ -477,17 +508,27 @@
      * @param {boolean} isFiltered - Whether this is a filtered view
      * @returns {HTMLElement} - Header element
      */
-    function createSkillHeader(skillName, isFiltered) {
+    function createSkillHeader(skillName, isFiltered, count) {
       var header = document.createElement('h2');
       header.id = 'skill-' + encodeURIComponent(skillName);
       header.className = 'skill-section__title';
-      header.textContent = skillName;
-      
+
+      var label = document.createElement('span');
+      label.textContent = skillName;
+      header.appendChild(label);
+
+      if (typeof count === 'number') {
+        var chip = document.createElement('span');
+        chip.className = 'skill-count';
+        chip.textContent = count;
+        header.appendChild(chip);
+      }
+
       if (isFiltered) {
         header.setAttribute('role', 'heading');
         header.setAttribute('aria-live', 'polite');
       }
-      
+
       return header;
     }
 
@@ -559,36 +600,57 @@
       return li;
     }
 
-    function createSearchControls(totalSkills, onFilter) {
+    function createSearchControls(totalSkills, collections, onQuery, onCollection) {
       var wrapper = document.createElement('div');
-      wrapper.className = 'skills-search';
+      wrapper.className = 'skills-toolbar';
 
-      var row = document.createElement('div');
-      row.className = 'skills-search__row';
+      var topRow = document.createElement('div');
+      topRow.className = 'skills-toolbar__top';
+
+      var box = document.createElement('div');
+      box.className = 'skills-search-box';
+
+      var icon = document.createElement('i');
+      icon.className = 'fas fa-search skills-search-box__icon';
+      icon.setAttribute('aria-hidden', 'true');
 
       var input = document.createElement('input');
       input.type = 'search';
-      input.className = 'skills-search__input';
-      input.placeholder = 'Filter skills or pages (e.g. ROS 2, CAN Bus, C++ — press / to focus)...';
+      input.className = 'skills-search-box__input';
+      input.placeholder = 'Filter skills or pages (e.g. ROS 2, CAN Bus, C++, STM32)...';
       input.setAttribute('aria-label', 'Filter technical skills or linked pages');
+
+      var kbd = document.createElement('kbd');
+      kbd.className = 'skills-search-box__kbd';
+      kbd.textContent = '/';
+      kbd.setAttribute('aria-hidden', 'true');
 
       var clearBtn = document.createElement('button');
       clearBtn.type = 'button';
-      clearBtn.className = 'skills-search__clear';
-      clearBtn.textContent = 'Clear';
+      clearBtn.className = 'skills-search-box__clear';
+      clearBtn.setAttribute('aria-label', 'Clear search');
+      clearBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
       clearBtn.style.display = 'none';
 
-      var countLabel = document.createElement('div');
-      countLabel.className = 'skills-search__count';
-      countLabel.setAttribute('aria-live', 'polite');
-      countLabel.textContent = totalSkills + ' technical skills indexed across portfolio pages';
+      var statBadge = document.createElement('span');
+      statBadge.className = 'skills-toolbar__stat';
+      statBadge.setAttribute('aria-live', 'polite');
+      statBadge.textContent = totalSkills + ' skills';
+
+      function syncAffordances() {
+        var hasValue = input.value.length > 0;
+        clearBtn.style.display = hasValue ? 'inline-flex' : 'none';
+        kbd.style.display = (hasValue || document.activeElement === input) ? 'none' : '';
+      }
 
       function handleChange() {
-        clearBtn.style.display = input.value ? '' : 'none';
-        onFilter(input.value);
+        syncAffordances();
+        onQuery(input.value);
       }
 
       input.addEventListener('input', handleChange);
+      input.addEventListener('focus', syncAffordances);
+      input.addEventListener('blur', syncAffordances);
       input.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && input.value) {
           e.preventDefault();
@@ -612,12 +674,49 @@
         input.focus();
       });
 
-      row.appendChild(input);
-      row.appendChild(clearBtn);
-      wrapper.appendChild(row);
-      wrapper.appendChild(countLabel);
+      box.appendChild(icon);
+      box.appendChild(input);
+      box.appendChild(kbd);
+      box.appendChild(clearBtn);
+      topRow.appendChild(box);
+      topRow.appendChild(statBadge);
+      wrapper.appendChild(topRow);
 
-      return { wrapper: wrapper, countLabel: countLabel };
+      var filterButtons = [];
+      if (collections.length > 1) {
+        var filterRow = document.createElement('div');
+        filterRow.className = 'skills-toolbar__filters';
+        filterRow.setAttribute('role', 'group');
+        filterRow.setAttribute('aria-label', 'Filter by section');
+
+        collections.forEach(function(col) {
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'skills-filter-pill' + (col === 'All' ? ' is-active' : '');
+          pill.textContent = col === 'All' ? 'All' : col + (col === 'Experience' || col === 'Education' || col === 'Blog' ? '' : 's');
+          pill.setAttribute('data-collection', col);
+          pill.addEventListener('click', function() {
+            filterButtons.forEach(function(b) { b.classList.remove('is-active'); });
+            pill.classList.add('is-active');
+            onCollection(col);
+          });
+          filterButtons.push(pill);
+          filterRow.appendChild(pill);
+        });
+        wrapper.appendChild(filterRow);
+      }
+
+      function reset() {
+        input.value = '';
+        syncAffordances();
+        filterButtons.forEach(function(b) {
+          b.classList.toggle('is-active', b.getAttribute('data-collection') === 'All');
+        });
+        onCollection('All');
+        onQuery('');
+      }
+
+      return { wrapper: wrapper, statBadge: statBadge, reset: reset };
     }
 
     /**
@@ -628,10 +727,10 @@
     function createBackButton(skillsUrl) {
       var backBtn = document.createElement('a');
       backBtn.href = skillsUrl;
-      backBtn.className = 'btn btn--inverse skills-back-btn';
+      backBtn.className = 'skills-show-toggle skills-back-btn';
       backBtn.setAttribute('data-smooth-scroll', 'false');
       backBtn.setAttribute('aria-label', 'Back to all skills');
-      backBtn.innerHTML = '&larr; Back to all skills';
+      backBtn.innerHTML = '<i class="fas fa-arrow-left" aria-hidden="true"></i> All technical skills';
       return backBtn;
     }
 

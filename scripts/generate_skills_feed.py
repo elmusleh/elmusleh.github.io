@@ -200,17 +200,21 @@ ALIASES = {
 }
 
 
+FM_RE = re.compile(r'\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)', re.DOTALL)
+
+
 def parse_front_matter(content):
-    """Split YAML front matter and body from a Markdown file."""
-    if content.startswith('---'):
-        parts = content.split('---', 2)
-        if len(parts) >= 3:
-            try:
-                data = yaml.safe_load(parts[1]) or {}
-                return data, parts[1], parts[2]
-            except yaml.YAMLError:
-                return {}, '', content
-    return {}, '', content
+    """Split YAML front matter and body using Jekyll's exact delimiter rules."""
+    m = FM_RE.match(content)
+    if not m:
+        return {}, '', content
+    fm_raw = m.group(1)
+    body = content[m.end():]
+    try:
+        data = yaml.safe_load(fm_raw) or {}
+        return data, fm_raw, body
+    except yaml.YAMLError:
+        return {}, '', content
 
 
 def normalize_canonical(raw_tag):
@@ -266,32 +270,34 @@ def detect_technical_skills(front_matter, body):
 
 
 def sync_front_matter_tags(file_path, content, detected_skills):
-    """Update only the `tags:` field in YAML front matter without touching body prose."""
-    if not content.startswith('---'):
-        return False
-    parts = content.split('---', 2)
-    if len(parts) < 3:
+    """Update only the `tags:` field in YAML front matter, preserving exact --- line breaks."""
+    m = FM_RE.match(content)
+    if not m:
         return False
 
-    fm_raw = parts[1]
-    body = parts[2]
+    fm_raw = m.group(1)
+    body = content[m.end():]
     formatted_tags = '[' + ', '.join(json.dumps(s, ensure_ascii=False) for s in detected_skills) + ']'
 
-    # Replace single-line or multi-line tags field in place
-    multiline_re = re.compile(r'^tags:\s*\n(?:\s*-\s*.*\n)*', re.MULTILINE)
-    bracket_multiline_re = re.compile(r'^tags:\s*\[[\s\S]*?\]\s*$', re.MULTILINE)
-    single_line_re = re.compile(r'^tags:.*$', re.MULTILINE)
+    # Match existing tags block safely without consuming the closing delimiter
+    bracket_re = re.compile(r'^tags:\s*\[[\s\S]*?\]\s*$', re.MULTILINE)
+    multiline_re = re.compile(r'^tags:\s*(?:\n(?:\s*-\s*.*))+', re.MULTILINE)
+    single_line_re = re.compile(r'^tags:[^\n]*$', re.MULTILINE)
 
-    if bracket_multiline_re.search(fm_raw):
-        new_fm = bracket_multiline_re.sub(f'tags: {formatted_tags}', fm_raw, count=1)
+    if bracket_re.search(fm_raw):
+        new_fm = bracket_re.sub(f'tags: {formatted_tags}', fm_raw, count=1)
     elif multiline_re.search(fm_raw):
-        new_fm = multiline_re.sub(f'tags: {formatted_tags}\n', fm_raw, count=1)
+        new_fm = multiline_re.sub(f'tags: {formatted_tags}', fm_raw, count=1)
     elif single_line_re.search(fm_raw):
         new_fm = single_line_re.sub(f'tags: {formatted_tags}', fm_raw, count=1)
     else:
-        new_fm = fm_raw.rstrip('\n') + f'\ntags: {formatted_tags}\n'
+        new_fm = fm_raw.rstrip('\n') + f'\ntags: {formatted_tags}'
 
-    new_content = '---' + new_fm + '---' + body
+    new_fm = new_fm.strip('\n')
+    new_content = f'---\n{new_fm}\n---\n' + body.lstrip('\r')
+    if not new_content.endswith('\n'):
+        new_content += '\n'
+
     if new_content != content:
         with open(file_path, 'w', encoding='utf-8') as f:
             f.write(new_content)

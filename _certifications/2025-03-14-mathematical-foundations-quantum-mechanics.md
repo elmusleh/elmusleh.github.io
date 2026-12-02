@@ -10,7 +10,8 @@ issued_by: "Packt"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/OI7FKYQATL2B"
 excerpt: "Advanced course covering the mathematical foundations and quantum mechanics principles essential for understanding quantum computing."
-tags: []---
+tags: []
+---
 
 This certification provides comprehensive knowledge of the mathematical foundations and quantum mechanics principles that underpin quantum computing. The course bridges theoretical physics with practical quantum computing applications.
 

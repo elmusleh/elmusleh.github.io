@@ -10,7 +10,8 @@ issued_by: "Zaid Sabih, iSecur1ty LLC"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/Hacking/Learn Network Hacking from Scratch.pdf"
 excerpt: "Comprehensive network security course covering both WiFi and wired network penetration testing techniques and security assessment methodologies."
-tags: ["Network Security", "Penetration Testing"]---
+tags: ["Network Security", "Penetration Testing"]
+---
 
 This certification demonstrates comprehensive knowledge of network penetration testing, covering both wireless (WiFi) and wired network security assessment techniques. The course provides practical skills for identifying and exploiting network vulnerabilities.
 

@@ -10,7 +10,8 @@ issued_by: "Anirudh Balasubramanian"
 platform: "Coursera Inc"
 verification_url: "{{ base_path }}/files/certifications/C++/Introduction to Pointers and Memory Management in CC++.pdf"
 excerpt: "Comprehensive course on C/C++ pointers, memory management, and low-level programming concepts."
-tags: ["C", "C++", "Embedded Systems"]---
+tags: ["C", "C++", "Embedded Systems"]
+---
 
 This certification provides comprehensive knowledge of pointers and memory management in C/C++, essential skills for systems programming and performance-critical applications. The course covers both theoretical concepts and practical implementation.
 

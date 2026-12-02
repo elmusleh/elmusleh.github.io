@@ -10,7 +10,8 @@ issued_by: "BadenCampus and Black Forest Innovation GmbH"
 platform: "Offenburg, Germany"
 verification_url: "/files/certifications/award/Black Forest Hackathon May 2026.pdf"
 excerpt: "Won third place at the Black Forest Hackathon 2026, developing an innovative SmartRegion solution in a 48-hour sprint."
-tags: ["AI-Assisted Development", "C++", "Git", "JavaScript", "Python"]---
+tags: ["AI-Assisted Development", "C++", "Git", "JavaScript", "Python"]
+---
 
 This award recognizes outstanding achievement in the Black Forest Hackathon 2026, where our team (Dogs in Wonderland) secured 3rd place out of 14 teams by developing an innovative solution addressing SmartRegion challenges. The 48-hour sprint brought together talented developers to create impactful solutions for regional innovation.
 

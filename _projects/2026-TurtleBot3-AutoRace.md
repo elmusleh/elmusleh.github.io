@@ -4,7 +4,8 @@ excerpt: "Autonomous driving simulation for DIT Advanced Methods in Robotics (MR
 collection: projects
 date: 2026-11-10
 authors: ["Mohammad El Musleh"]
-tags: ["AI-Assisted Development", "Autonomous Navigation", "C++", "CI/CD", "Computer Vision", "Docker", "Gazebo", "GitHub Actions", "LiDAR", "Python", "ROS 2"]---
+tags: ["AI-Assisted Development", "Autonomous Navigation", "C++", "CI/CD", "Computer Vision", "Docker", "Gazebo", "GitHub Actions", "LiDAR", "Python", "ROS 2"]
+---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** This project write-up was drafted with AI assistance and reviewed by me for accuracy.

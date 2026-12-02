@@ -10,7 +10,8 @@ issued_by: "IBM, Skills Network"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/XLYYF1GUTKQV"
 excerpt: "Fundamental course on prompt engineering techniques for optimizing interactions with generative AI models."
-tags: ["Generative AI", "Prompt Engineering"]---
+tags: ["Generative AI", "Prompt Engineering"]
+---
 
 This certification focuses on the fundamental principles and techniques of prompt engineering for generative AI models. The course provides practical skills for crafting effective prompts to optimize AI model outputs and achieve desired results.
 

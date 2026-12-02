@@ -7,7 +7,8 @@ collection: education
 layout: single
 bullets:
   - "Core coursework: Object-Oriented Programming, Data Structures & Algorithms, Operating Systems, and Database Systems."
-tags: ["C", "C++", "Linux", "OOP", "Python", "SQLite"]---
+tags: ["C", "C++", "Linux", "OOP", "Python", "SQLite"]
+---
 
 Completed the **B.Sc. in Computer Engineering** at Near East University (German equivalent grade: **2.3**), earning **four Certificates of Honor** (two High Honour, two Honour).
 

@@ -10,7 +10,8 @@ issued_by: "University of Pennsylvania"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/W3PLPF62I5MP"
 excerpt: "University of Pennsylvania course on success principles, personal development, and achieving goals through proven strategies and mindset development."
-tags: []---
+tags: []
+---
 
 This certification from the prestigious University of Pennsylvania focuses on the science and principles of success, providing evidence-based strategies for personal and professional achievement. The course combines psychology, neuroscience, and practical applications.
 

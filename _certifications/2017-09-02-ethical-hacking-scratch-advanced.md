@@ -10,7 +10,8 @@ issued_by: "Mohamed Atef"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/Hacking/Ethical Hacking from scratch to advanced technique.pdf"
 excerpt: "Comprehensive ethical hacking course covering fundamentals to advanced penetration testing techniques and security assessment methodologies."
-tags: ["Burp Suite", "Network Security", "Penetration Testing"]---
+tags: ["Burp Suite", "Network Security", "Penetration Testing"]
+---
 
 This certification demonstrates comprehensive knowledge of ethical hacking and penetration testing, from basic concepts to advanced techniques. The course covers the full spectrum of security assessment methodologies used by professional penetration testers.
 
