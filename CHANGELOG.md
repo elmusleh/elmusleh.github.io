@@ -2,6 +2,11 @@
 
 ## 2026-12-02
 
+- **Skill link decoding fix, live `/skills/` search, parity checker & weekly link audit**:
+  - Fixed multi-word skill URL decoding in `assets/js/skills-page.js` (`raw.replace(/\+/g, ' ')` before `decodeURIComponent`), fixing Liquid `cgi_escape` links such as `?tag=Vector+CANalyzer`, `?tag=CAN+Bus`, and `?tag=ROS+2` while keeping `C%2B%2B` (`C++`) and `C%23` (`C#`) intact.
+  - Added a live client-side search/filter bar with clear button and live match counter to `/skills/` (`assets/js/skills-page.js`, `assets/css/main.scss`).
+  - Added `scripts/check_profile_parity.py` verifying 26 parity checks between `elmusleh.github.io` and `career-hub` (`CANDIDATE_PROFILE.md` & `cv/src/body.tex`).
+  - Added `.github/workflows/link-check.yml` for weekly scheduled (and manual) `linkinator` external-link audits.
 - **Auto-detected technical skills, CI checks & zero-removal single-source-of-truth polish**:
   - Upgraded `scripts/generate_skills_feed.py` with boundary-safe regex auto-detection across all 6 collections (`experience`, `projects`, `publications`, `education`, `certifications`, `posts`), `--sync-tags` front-matter synchronization (58 documents, 96 canonical technical skills), and `--check` CI verification.
   - Fixed `assets/js/skills-page.js` substring fallback bug that caused unrelated skill tags containing `"c"` to falsely resolve to `"C"`.

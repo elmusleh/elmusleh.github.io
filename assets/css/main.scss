@@ -213,6 +213,58 @@ html[data-theme="dark"] {
   margin-bottom: 1.5em;
 }
 
+.skills-search {
+  margin: 0.75em 0 1.5em;
+}
+
+.skills-search__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.skills-search__input {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 0.95em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+}
+
+.skills-search__input:focus {
+  outline: 2px solid var(--skill-accent);
+  outline-offset: 1px;
+}
+
+.skills-search__clear {
+  padding: 7px 12px;
+  border: 1px solid var(--skill-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--skill-accent);
+  font-size: 0.88em;
+  cursor: pointer;
+}
+
+.skills-search__clear:hover {
+  background-color: var(--skill-accent);
+  color: #fff;
+}
+
+.skills-search__count {
+  margin-top: 6px;
+  font-size: 0.85em;
+  color: var(--global-text-color-light);
+}
+
+.skills-filter-empty {
+  color: var(--global-text-color-light);
+  font-style: italic;
+}
+
 /* ==========================================================================
    ARCHIVE CARD — tags & authors
    ========================================================================== */

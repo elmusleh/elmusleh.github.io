@@ -1,0 +1,28 @@
+name: Weekly External Link Audit
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  audit-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run linkinator against live portfolio
+        run: >-
+          npx --yes linkinator https://elmusleh.github.io
+          --recurse
+          --retry
+          --timeout 15000
+          --skip "linkedin\.com|twitter\.com|x\.com|facebook\.com|instagram\.com|goodreads\.com|xing\.com|youtube\.com|youtu\.be|academia\.edu|scholar\.google|credly\.com|researchgate\.net|orcid\.org|calendly\.com"
+          --verbosity error

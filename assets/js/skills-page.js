@@ -304,10 +304,53 @@
           return;
         }
 
+        // Add live search/filter bar when viewing the full skills matrix
+        var sections = [];
+        var countLabel = null;
+        var emptyFilterMsg = null;
+
+        if (!isFiltered) {
+          var searchControls = createSearchControls(keysToRender.length, function(query) {
+            var q = query.trim().toLowerCase();
+            var visible = 0;
+
+            sections.forEach(function(entry) {
+              var matches = !q || entry.searchText.indexOf(q) !== -1;
+              entry.element.style.display = matches ? '' : 'none';
+              if (matches) visible++;
+            });
+
+            if (countLabel) {
+              countLabel.textContent = q
+                ? 'Showing ' + visible + ' of ' + sections.length + ' technical skills'
+                : sections.length + ' technical skills indexed across portfolio pages';
+            }
+            if (emptyFilterMsg) {
+              emptyFilterMsg.style.display = visible === 0 ? '' : 'none';
+            }
+          });
+          container.appendChild(searchControls.wrapper);
+          countLabel = searchControls.countLabel;
+
+          emptyFilterMsg = document.createElement('p');
+          emptyFilterMsg.className = 'skills-filter-empty';
+          emptyFilterMsg.style.display = 'none';
+          emptyFilterMsg.textContent = 'No skills or pages match your filter.';
+          container.appendChild(emptyFilterMsg);
+        }
+
         // Render each skill section
         keysToRender.forEach(function(skill) {
-          var section = createSkillSection(skill, map[skill], !isFiltered);
+          var items = map[skill];
+          var section = createSkillSection(skill, items, !isFiltered);
           container.appendChild(section);
+
+          if (!isFiltered) {
+            var haystack = [skill].concat(items.map(function(item) {
+              return (item.title || '') + ' ' + (item.venue || '') + ' ' + (item.collection || '');
+            })).join(' ').toLowerCase();
+            sections.push({ element: section, searchText: haystack });
+          }
         });
         
         Utils.log('Skills rendered successfully', { skillCount: keysToRender.length, isFiltered: !!activeTag });
@@ -331,9 +374,10 @@
           var pair = searchParams[i].split('=');
           if (pair[0] !== 'tag' || pair.length < 2) continue;
 
-          // Decode URL-encoded tag values like C%2B%2B
+          // Decode application/x-www-form-urlencoded values: '+' is a space (Liquid cgi_escape),
+          // while literal '+' signs are percent-encoded as '%2B' (e.g. C%2B%2B -> C++).
           var raw = pair.slice(1).join('=');
-          var decoded = decodeURIComponent(raw).trim();
+          var decoded = decodeURIComponent(raw.replace(/\+/g, ' ')).trim();
 
           Utils.log('Parsed tag from URL', { raw: raw, decoded: decoded });
           return decoded;
@@ -513,6 +557,50 @@
       }
 
       return li;
+    }
+
+    function createSearchControls(totalSkills, onFilter) {
+      var wrapper = document.createElement('div');
+      wrapper.className = 'skills-search';
+
+      var row = document.createElement('div');
+      row.className = 'skills-search__row';
+
+      var input = document.createElement('input');
+      input.type = 'search';
+      input.className = 'skills-search__input';
+      input.placeholder = 'Filter skills or pages (e.g. ROS 2, CAN Bus, C++, STM32)...';
+      input.setAttribute('aria-label', 'Filter technical skills or linked pages');
+
+      var clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'skills-search__clear';
+      clearBtn.textContent = 'Clear';
+      clearBtn.style.display = 'none';
+
+      var countLabel = document.createElement('div');
+      countLabel.className = 'skills-search__count';
+      countLabel.setAttribute('aria-live', 'polite');
+      countLabel.textContent = totalSkills + ' technical skills indexed across portfolio pages';
+
+      function handleChange() {
+        clearBtn.style.display = input.value ? '' : 'none';
+        onFilter(input.value);
+      }
+
+      input.addEventListener('input', handleChange);
+      clearBtn.addEventListener('click', function() {
+        input.value = '';
+        handleChange();
+        input.focus();
+      });
+
+      row.appendChild(input);
+      row.appendChild(clearBtn);
+      wrapper.appendChild(row);
+      wrapper.appendChild(countLabel);
+
+      return { wrapper: wrapper, countLabel: countLabel };
     }
 
     /**

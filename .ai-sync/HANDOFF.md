@@ -2,19 +2,24 @@
 last_agent: Antigravity
 timestamp: 2026-12-02
 status: complete
-current_phase: "Auto-Detected Technical Skills, CI & Zero-Removal Single Source of Truth"
-current_task: "Apply all portfolio suggestions without removing personal content and fix technical skill auto-detection"
+current_phase: "Skills URL Fix, Live Search, Parity Script & Weekly Link Audit"
+current_task: "Fix Vector CANalyzer URL decoding, add /skills/ live search, add CV parity checker and weekly linkinator CI"
 stop_reason: none
 ---
 
 ## What Was Completed
 
-- Built boundary-safe technical skill auto-detection in `scripts/generate_skills_feed.py` across all 6 collections (`experience`, `projects`, `publications`, `education`, `certifications`, `posts`), synced canonical technical tags across 58 documents (96 canonical skills), and added `--check` mode.
-- Fixed `assets/js/skills-page.js` partial-match bug where unmatched tags containing `"c"` falsely matched `"C"`.
-- Preserved complete personal history (zero removals): restored `_certifications/2014-09-01-half-tuition-scholarship.md` with accurate tuition-reduction wording, kept all personal social profiles in a compact `More profiles` collapsible block in `_includes/author-profile.html`, and grouped earlier general courses in collapsible `<details>` blocks on `_pages/certifications.md`.
-- Added 2026 1st-place award pages (`2026-09-20-iaa-transportation-hackathon.md`, `2026-06-15-ai-robotics-hackathon-berlin.md`), exposed `Projects`, `Publications`, `Certifications`, `Skills`, and `Blog Posts` in `_data/navigation.yml`, and added `.github/workflows/site-check.yml`.
+- Fixed multi-word skill URL decoding in `assets/js/skills-page.js` (`decodeURIComponent(raw.replace(/\+/g, ' '))`) so Liquid `cgi_escape` links like `?tag=Vector+CANalyzer` decode cleanly to `Vector CANalyzer` while preserving `C%2B%2B` -> `C++` and `C%23` -> `C#`.
+- Added a live search/filter bar (matching skill names and linked page titles/venues/collections) to `/skills/` in `assets/js/skills-page.js` and `assets/css/main.scss`.
+- Created `scripts/check_profile_parity.py` comparing `elmusleh.github.io` against `career-hub` (`26 passed, 0 drift`).
+- Added `.github/workflows/link-check.yml` for weekly scheduled + manual `linkinator` audits.
+
+## Next Steps
+
+- Run `git -C ~/dev/elmusleh.github.io push origin master` from your terminal to publish commits `4bc82de` and the new commit to GitHub Pages.
 
 ## Build Status
 
-- `python3 scripts/generate_skills_feed.py --check`: PASS (58 documents, 96 canonical skills)
-- `node --check` + full YAML/newline/asset validator: PASS
+- `scripts/check_profile_parity.py`: PASS (26 passed, 0 drift)
+- `scripts/generate_skills_feed.py --check`: PASS (58 documents)
+- Node JS syntax + 10 skill URL decode/match tests + workflow YAML checks: PASS
