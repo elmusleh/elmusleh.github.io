@@ -5,7 +5,7 @@ collection: projects
 date: 2018-05-17
 # paperurl: ""
 authors: ["Mohammad El Musleh"]
-tags: [E-GPU, mini PCI-E 16x, GPU, Laptop, Performance Benchmarking, Hardware, Graphics, PCIe, PCI-Express]
+tags: [Hardware Setup, PCIe, GPU, Performance Benchmarking]
 ---
 
 <div class="notice--info" markdown="1">

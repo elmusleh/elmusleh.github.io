@@ -1,10 +1,10 @@
 ---
 title: "Go Fish: AI-Powered Group Activity Planner"
-excerpt: "A group activity planning app vibe-coded in 30 hours at the Cursor Hackathon Heilbronn (March 2026). Go Fish lets one person create an event, collect availability and preferences from the group, get LLM-generated activity suggestions, and send a confirmation email — all in one flow."
+excerpt: "A group activity planning app built in 30 hours at the Cursor Hackathon Heilbronn (March 2026). Go Fish lets one person create an event, collect availability and preferences from the group, get LLM-generated activity suggestions, and send a confirmation email — all in one flow."
 collection: projects
 date: 2026-03-21
 authors: ["Mohammad El Musleh"]
-tags: [AI, Web Development, Vibe Coding, Git, Software Development, Hackathon, LLM, Group Planning, Express, React, PostgreSQL]
+tags: [React, PostgreSQL, JavaScript, LLM, Generative AI, Docker, Git, AI-Assisted Development]
 # paperurl: ""
 ---
 
@@ -14,7 +14,7 @@ tags: [AI, Web Development, Vibe Coding, Git, Software Development, Hackathon, L
 
 ## Background
 
-**Go Fish** was built at the **Cursor Hackathon Heilbronn** (March 2026), organized by CREATORS and Arkadia — a 30-hour sprint alongside 66 teams from across Europe. The event was centered on {% include skill.html text="Vibe Coding" %}: using AI-assisted development (primarily Cursor) as the main methodology, not just a helper.
+**Go Fish** was built at the **Cursor Hackathon Heilbronn** (March 2026), organized by CREATORS and Arkadia — a 30-hour sprint alongside 66 teams from across Europe focused on {% include skill.html text="AI-Assisted Development" %}.
 
 The idea came from a simple frustration: group chats full of "we should do something" that never turn into actual plans because no one owns the next step.
 

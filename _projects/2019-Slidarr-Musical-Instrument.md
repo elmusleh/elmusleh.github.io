@@ -5,7 +5,7 @@ collection: projects
 date: 2019-05-23
 paperurl: "/files/projects/2019-Construction-of-the-Slidarr.pdf"
 authors: ["Mats Jonsson", "Sören Meinken", "Mohammad El Musleh"]
-tags: [Musical Instrument Design, Electronic Prototyping, Embedded Systems, Resistance Sensing, MIDI, TM4C, MATLAB, Pitchbend, Music Technology]
+tags: [Embedded Systems, C, MATLAB, Signal Processing, ARM Cortex-M, MIDI]
 ---
 
 <div class="notice--info" markdown="1">

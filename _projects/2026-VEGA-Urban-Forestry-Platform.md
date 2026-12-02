@@ -1,10 +1,10 @@
 ---
-title: "VEGA: Urban Forestry Sensor Platform"
+title: "VEGA: The Urban Forestry Ecosystem"
 excerpt: "Built at VEGA-HackXplore Hackathon (Karlsruhe, Jun 2026). Battery-aware ESP32 soil-moisture sensor nodes with MOSFET power gating, a Python Flask REST API with Open-Meteo weather integration, SQLite storage, and a React monitoring dashboard."
 collection: projects
 date: 2026-06-21
 authors: ["Mohammad El Musleh"]
-tags: [Embedded Systems, ESP32, IoT, C++, Python, Flask, React, SQLite, Sensors, Hackathon]
+tags: [Embedded Systems, ESP32, C++, Python, Flask, React, SQLite]
 ---
 
 <div class="notice--info" markdown="1">

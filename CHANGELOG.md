@@ -2,6 +2,12 @@
 
 ## 2026-12-02
 
+- **Full profile alignment & UX fixes**:
+  - Removed top CV/vCard/Calendly download bar from homepage (`_pages/about.md`), tightened executive summary, and removed the LLM N.B. note.
+  - Fixed desktop sidebar horizontal scrollbar (`_sass/layout/_sidebar.scss`: `overflow-x: hidden` and desktop line wrapping) and shortened sidebar location to `Germany` (`_config.yml`).
+  - Fixed `"Published in ..."` label on Experience/Education detail pages (`_layouts/single.html`) and fixed `C#` tag splitting bug + routed portfolio page skill pills to `/skills/?tag=...` (`_includes/tag-list.html`).
+  - Upgraded `Technical Skills` to 6 CV-aligned categories sorted by evidence count (`assets/js/skills-cloud.js`, `assets/css/main.scss`), fixed reverse sorting, double-escaping, and `C`/`C++`/`C#` matching in `assets/js/skills-page.js`, normalized tags across all 23 portfolio documents, and regenerated `assets/skills-feed.json`.
+  - Completed `_education/` with coursework bullets & detail bodies, aligned `_experience/` (including cleaned 2016/2017 GIS internships), fixed Smartphone IMU publication date (`Feb 2020`) & publication category labels, removed non-merit `2014-09-01-half-tuition-scholarship.md`, filtered awards out of homepage `Certifications & Workshops`, and added clickable links to `Hackathon Awards`.
 - **Homepage fixes**: fixed broken `Education` section rendering (prevented Kramdown GFM from misparsing `|` pipes in `*venue | excerpt*` as a table and added trailing newline + focus-areas body to `2026-Deggendorf-Institute-of-Technology.md`) and restored `Projects` on the homepage to the top 3 most recent projects (`slice: 0, 3`).
 - **Projects & Visuals**: added and polished 2026 project pages (`CareArm`, `JETANK`, `Autonomous Elevator-Riding Robot` with Gazebo simulation & ROS 2 state-machine figures, `TurtleBot3 AutoRace`, `VEGA Urban Forestry Platform`, and `Independent YouTube Playlist Manager`), fixing the missing `/projects/2026-JETANK-Autonomous-Bottle-Cap-Collector/` page and removing leaked draft notes.
 - **Profile, Experience & Education**: added DIT M.Eng. Intelligent Robotics, updated Google AI Professional Certificate and Eclipse XFSC ORCE workshop entries (removing duplicate `Workshop_ORCE.md`), refreshed Bosch/ALTEN/NEVS/Freelance entries (removing duplicate bullet blocks and fixing NEVS thesis link), updated German to B1+, and cleaned stray lines from publication summaries.

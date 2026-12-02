@@ -4,7 +4,49 @@ document.addEventListener("DOMContentLoaded", function() {
 
   var feedUrl = container.getAttribute('data-feed-url');
   var skillsUrl = container.getAttribute('data-skills-url');
-  var VISIBLE_COUNT = 50;
+
+  var CATEGORIES = [
+    {
+      title: 'Core Software Engineering',
+      skills: ['C#', '.NET', 'C++', 'C', 'Python', 'TypeScript', 'JavaScript', 'OOP', 'Multithreading', 'Unit Testing']
+    },
+    {
+      title: 'Robotics & Control',
+      skills: ['ROS 2', 'Nav2', 'Gazebo', 'SLAM', 'Autonomous Navigation', 'PID Control', 'Computer Vision', 'MediaPipe', 'OpenCV', 'MuJoCo', 'Robot Arm', 'Sensor Fusion']
+    },
+    {
+      title: 'Hardware & Embedded Systems',
+      skills: ['Embedded Systems', 'STM32', 'ARM Cortex-M', 'FreeRTOS', 'ESP32', 'ATmega328p', 'CAN Bus', 'Vector CANalyzer', 'MATLAB', 'Simulink', 'Model-Based Design', 'MIL/HIL Testing', 'IMU', 'NVIDIA Jetson']
+    },
+    {
+      title: 'Architecture & Protocols',
+      skills: ['SOLID Principles', 'State Machine', 'Requirements Traceability', 'TCP/IP', 'Bluetooth', 'Neo4j', 'GraphQL', 'PostgreSQL', 'SQLite', 'Supabase']
+    },
+    {
+      title: 'Modern Dev & CI/CD',
+      skills: ['Linux', 'Git', 'GitHub Actions', 'Docker', 'CI/CD', 'Jira', 'Confluence', 'Agile', 'Visual Studio']
+    },
+    {
+      title: 'AI, Web & Automation',
+      skills: ['Claude', 'MCP', 'LLM', 'Generative AI', 'RAG', 'AI-Assisted Development', 'React', 'Svelte', 'Next.js', 'Flask']
+    }
+  ];
+
+  function createBadge(skill, count) {
+    var a = document.createElement('a');
+    a.href = skillsUrl + '?tag=' + encodeURIComponent(skill);
+    a.className = 'cv-skill-badge';
+    a.title = count + ' linked ' + (count === 1 ? 'page' : 'pages');
+
+    a.appendChild(document.createTextNode(skill));
+
+    var chip = document.createElement('span');
+    chip.className = 'skill-count';
+    chip.textContent = count;
+    a.appendChild(chip);
+
+    return a;
+  }
 
   fetch(feedUrl)
     .then(function(response) {
@@ -19,28 +61,14 @@ document.addEventListener("DOMContentLoaded", function() {
       var tagCounts = new Map();
 
       data.forEach(function(doc) {
-        // Track unique skills found in this document
         var documentSkills = new Set();
 
-        // Add front matter tags (count each tag once per document)
         if (doc.tags && Array.isArray(doc.tags)) {
           doc.tags.forEach(function(t) {
             if (t) documentSkills.add(t);
           });
         }
 
-        // Add inline skill tags (count each skill once per document)
-        if (doc.content && typeof doc.content === 'string') {
-          var tempDiv = document.createElement('div');
-          tempDiv.innerHTML = doc.content;
-          var inlineTags = tempDiv.querySelectorAll('.cv-skill-tag');
-          inlineTags.forEach(function(tagElem) {
-            var name = tagElem.getAttribute('data-skill');
-            if (name) documentSkills.add(name);
-          });
-        }
-
-        // Increment global counts once per unique skill in this document
         documentSkills.forEach(function(skill) {
           tagCounts.set(skill, (tagCounts.get(skill) || 0) + 1);
         });
@@ -48,74 +76,126 @@ document.addEventListener("DOMContentLoaded", function() {
 
       if (tagCounts.size === 0) return;
 
-      var sorted = Array.from(tagCounts.entries()).sort(function(a, b) {
+      // Case-insensitive lookup from canonical name to actual feed key
+      var lowerToKey = new Map();
+      tagCounts.forEach(function(_count, key) {
+        lowerToKey.set(key.toLowerCase(), key);
+      });
+
+      var placedKeys = new Set();
+      var groupsWrapper = document.createElement('div');
+      groupsWrapper.className = 'skills-groups';
+
+      CATEGORIES.forEach(function(cat) {
+        var matched = [];
+        cat.skills.forEach(function(skillName) {
+          var actualKey = lowerToKey.get(skillName.toLowerCase());
+          if (actualKey && !placedKeys.has(actualKey)) {
+            placedKeys.add(actualKey);
+            matched.push([actualKey, tagCounts.get(actualKey)]);
+          }
+        });
+
+        if (matched.length === 0) return;
+
+        matched.sort(function(a, b) {
+          return b[1] - a[1] || a[0].localeCompare(b[0]);
+        });
+
+        var group = document.createElement('div');
+        group.className = 'skills-group';
+
+        var heading = document.createElement('div');
+        heading.className = 'skills-group__title';
+        heading.textContent = cat.title;
+        group.appendChild(heading);
+
+        var list = document.createElement('div');
+        list.className = 'skills-group__list';
+        matched.forEach(function(entry) {
+          list.appendChild(createBadge(entry[0], entry[1]));
+        });
+        group.appendChild(list);
+
+        groupsWrapper.appendChild(group);
+      });
+
+      // Remaining skills outside the 6 primary groups (toggleable)
+      var remaining = [];
+      tagCounts.forEach(function(count, key) {
+        if (!placedKeys.has(key)) {
+          remaining.push([key, count]);
+        }
+      });
+      remaining.sort(function(a, b) {
         return b[1] - a[1] || a[0].localeCompare(b[0]);
       });
 
+      var extraGroup = null;
+      if (remaining.length > 0) {
+        extraGroup = document.createElement('div');
+        extraGroup.className = 'skills-group skill-hidden';
+
+        var extraHeading = document.createElement('div');
+        extraHeading.className = 'skills-group__title';
+        extraHeading.textContent = 'Additional Technologies & Domains';
+        extraGroup.appendChild(extraHeading);
+
+        var extraList = document.createElement('div');
+        extraList.className = 'skills-group__list';
+        remaining.forEach(function(entry) {
+          extraList.appendChild(createBadge(entry[0], entry[1]));
+        });
+        extraGroup.appendChild(extraList);
+        groupsWrapper.appendChild(extraGroup);
+      }
+
+      container.className = '';
       container.innerHTML = '';
+      container.appendChild(groupsWrapper);
 
-      sorted.forEach(function(entry, index) {
-        var skill = entry[0];
-        var count = entry[1];
+      var actions = document.createElement('div');
+      actions.className = 'skills-actions';
 
-        var a = document.createElement('a');
-        a.href = skillsUrl + '?tag=' + encodeURIComponent(skill);
-        a.className = 'cv-skill-badge';
-        a.title = count + ' linked ' + (count === 1 ? 'page' : 'pages');
-        if (index >= VISIBLE_COUNT) a.classList.add('skill-hidden');
+      if (extraGroup) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'skills-show-toggle';
+        btn.textContent = 'Show ' + remaining.length + ' more skills';
+        var expanded = false;
 
-        var text = document.createTextNode(skill);
-        a.appendChild(text);
+        btn.addEventListener('click', function() {
+          expanded = !expanded;
+          if (expanded) {
+            extraGroup.classList.remove('skill-hidden');
+            btn.textContent = 'Show fewer skills';
+          } else {
+            extraGroup.classList.add('skill-hidden');
+            btn.textContent = 'Show ' + remaining.length + ' more skills';
+          }
+        });
+        actions.appendChild(btn);
+      }
 
-        var chip = document.createElement('span');
-        chip.className = 'skill-count';
-        chip.textContent = count;
-        a.appendChild(chip);
+      var matrixLink = document.createElement('a');
+      matrixLink.href = skillsUrl;
+      matrixLink.className = 'skills-show-toggle';
+      matrixLink.textContent = 'Open full skills matrix';
+      actions.appendChild(matrixLink);
 
-        container.appendChild(a);
-      });
+      container.appendChild(actions);
 
-      container.style.transition = 'opacity 0.25s ease';
+      container.style.transition = 'opacity 0.2s ease';
       container.style.opacity = '0';
       container.style.visibility = '';
       requestAnimationFrame(function() {
         requestAnimationFrame(function() { container.style.opacity = '1'; });
       });
-
-      if (sorted.length > VISIBLE_COUNT) {
-        var btn = document.createElement('button');
-        btn.className = 'skills-show-toggle';
-        btn.textContent = 'Show all ' + sorted.length + ' skills';
-        var expanded = false;
-
-        btn.addEventListener('click', function() {
-          expanded = !expanded;
-          var hidden = container.querySelectorAll('.skill-hidden');
-          if (expanded) {
-            hidden.forEach(function(el) { el.classList.remove('skill-hidden'); });
-            btn.textContent = 'Show less';
-          } else {
-            var badges = container.querySelectorAll('.cv-skill-badge');
-            badges.forEach(function(el, i) {
-              if (i >= VISIBLE_COUNT) el.classList.add('skill-hidden');
-            });
-            btn.textContent = 'Show all ' + sorted.length + ' skills';
-          }
-        });
-
-        container.appendChild(btn);
-      }
     })
     .catch(function(err) {
-      console.error('Failed to load unified skills cloud:', err);
+      console.error('Failed to load categorized skills:', err);
       if (container) {
         container.style.visibility = '';
-        var note = document.createElement('div');
-        note.style.fontSize = '0.9em';
-        note.style.color = '#666';
-        note.style.marginTop = '8px';
-        note.textContent = 'Live skills cloud unavailable; showing static skill list.';
-        container.appendChild(note);
       }
     });
 });

@@ -7,22 +7,36 @@
     {% assign path_type = nil %}
 {% endcase %}
 
-{% if site.tag_archive.path %}
-  {% comment %}
-    <!-- Sort alphabetically regardless of case e.g. a B c d E -->
-    <!-- modified from http://www.codeofclimber.ru/2015/sorting-site-tags-in-jekyll/ -->
-  {% endcomment %}
-  {% capture page_tags %}{% for tag in page.tags %}{{ tag | downcase }}#{{ tag }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-  {% assign tag_hashes = (page_tags | split: ',' | sort:0) %}
+{% if page.tags and page.tags.size > 0 %}
+  {% capture page_tags %}{% for tag in page.tags %}{{ tag | downcase }}|||{{ tag }}{% unless forloop.last %},,,{% endunless %}{% endfor %}{% endcapture %}
+  {% assign tag_hashes = page_tags | split: ',,,' | sort %}
 
-  <p class="page__taxonomy">
-    <strong><i class="fa fa-fw fa-tags" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].tags_label | default: "Tags:" }} </strong>
-    <span itemprop="keywords">
-    {% for hash in tag_hashes %}
-      {% assign keyValue = hash | split: '#' %}
-      {% capture tag_word %}{{ keyValue[1] | strip_newlines }}{% endcapture %}
-      <a href="{{ base_path }}{{ tag_word | slugify | prepend: path_type | prepend: site.tag_archive.path }}" class="page__taxonomy-item" rel="tag">{{ tag_word }}</a>{% unless forloop.last %}<span class="sep">, </span>{% endunless %}
-    {% endfor %}
-    </span>
-  </p>
+  {% assign is_skill_collection = false %}
+  {% if page.collection == 'projects' or page.collection == 'experience' or page.collection == 'education' or page.collection == 'publications' or page.collection == 'certifications' %}
+    {% assign is_skill_collection = true %}
+  {% endif %}
+
+  {% if is_skill_collection %}
+    <div class="page__taxonomy page__skills">
+      <strong><i class="fa fa-fw fa-tags" aria-hidden="true"></i> Related Skills: </strong>
+      <div class="skills-container" itemprop="keywords">
+        {% for hash in tag_hashes %}
+          {% assign keyValue = hash | split: '|||' %}
+          {% assign tag_word = keyValue[1] | strip %}
+          <a href="{{ '/skills/' | relative_url }}?tag={{ tag_word | cgi_escape }}" class="cv-skill-badge" rel="tag">{{ tag_word }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  {% elsif site.tag_archive.path %}
+    <p class="page__taxonomy">
+      <strong><i class="fa fa-fw fa-tags" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].tags_label | default: "Tags:" }} </strong>
+      <span itemprop="keywords">
+      {% for hash in tag_hashes %}
+        {% assign keyValue = hash | split: '|||' %}
+        {% assign tag_word = keyValue[1] | strip %}
+        <a href="{{ base_path }}{{ tag_word | slugify | prepend: path_type | prepend: site.tag_archive.path }}" class="page__taxonomy-item" rel="tag">{{ tag_word }}</a>{% unless forloop.last %}<span class="sep">, </span>{% endunless %}
+      {% endfor %}
+      </span>
+    </p>
+  {% endif %}
 {% endif %}

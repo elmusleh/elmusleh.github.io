@@ -4,7 +4,7 @@ excerpt: "A TurtleBot3 Burger that autonomously calls, boards, rides, and exits 
 collection: projects
 date: 2026-11-15
 authors: ["Mohammad El Musleh"]
-tags: [Robotics, ROS 2, Nav2, Gazebo, SLAM, Autonomous Navigation, Simulation, TurtleBot3, Docker, CI/CD, Python, C++]
+tags: [ROS 2, Nav2, Gazebo, SLAM, Autonomous Navigation, State Machine, Docker, CI/CD, GitHub Actions, Python, C++, AI-Assisted Development]
 ---
 
 <div class="notice--info" markdown="1">

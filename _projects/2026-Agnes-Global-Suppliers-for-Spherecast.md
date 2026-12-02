@@ -4,7 +4,7 @@ excerpt: "A hackathon prototype built during the Spherecast Hackathon, exploring
 collection: projects
 date: 2026-04-22
 authors: ["Mohammad El Musleh"]
-tags: [Python, RAG, Gemini API, Playwright, Gradio, SQLite, FAISS, AI, Supply Chain, Hackathon, BM25, Sentence-Transformers, Vibe Coding]
+tags: [Python, RAG, LLM, Generative AI, SQLite, AI-Assisted Development]
 # paperurl: ""
 ---
 
@@ -13,14 +13,14 @@ tags: [Python, RAG, Gemini API, Playwright, Gradio, SQLite, FAISS, AI, Supply Ch
 </div>
 
 <div class="notice--warning" markdown="1">
-**Note:** Agnes is a product originally conceived and developed by [Spherecast](https://spherecast.io). This page describes a prototype I vibe-coded independently during their hackathon event — it is not affiliated with or representative of Spherecast's actual Agnes product.
+**Note:** Agnes is a product originally conceived and developed by [Spherecast](https://spherecast.io). This page describes a prototype I built with AI assistance independently during their hackathon event — it is not affiliated with or representative of Spherecast's actual Agnes product.
 </div>
 
 ## Background
 
 The **Spherecast Hackathon** challenged participants to build an AI pipeline addressing fragmented raw material sourcing in the Consumer Packaged Goods (CPG) industry. The core problem: large CPG brands often purchase the same raw ingredients across multiple product lines through different suppliers, losing out on bulk discounts and making compliance harder to track.
 
-I vibe-coded a prototype during the hackathon that explored how AI could help identify consolidation opportunities and surface sourcing recommendations from a Bills of Materials database.
+I built an AI-assisted prototype during the hackathon that explored how AI could help identify consolidation opportunities and surface sourcing recommendations from a Bills of Materials database.
 
 ---
 

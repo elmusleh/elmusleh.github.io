@@ -5,7 +5,7 @@ collection: projects
 date: 2023-05-01
 # paperurl: ""
 authors: ["Mohammad El Musleh"]
-tags: [Ethereum, Solidity, Smart Contracts, DeFi, Web3, JavaScript, Node.js, Truffle, Ganache, Behavioral Analytics, Full-Stack, Blockchain, Browserify]
+tags: [JavaScript, Node.js, Solidity, Smart Contracts, Ethereum, Blockchain]
 ---
 
 <div class="notice--info" markdown="1">

@@ -1,11 +1,11 @@
 ---
 title: "Arabic"
 collection: languages
-proficiency: "Mother Tongue"
+proficiency: "Native"
 level_order: 3
 date: 2010-01-01
-excerpt: "Native-level Arabic proficiency for professional and everyday communication."
-tags: [Arabic, Communication]
+excerpt: "Native Arabic proficiency for professional, academic, and everyday communication."
+tags: [Arabic]
 ---
 
-Arabic is my mother tongue, used fluently in professional, academic, and everyday communication contexts.
+Arabic is my native language, used fluently across professional, academic, and everyday contexts.

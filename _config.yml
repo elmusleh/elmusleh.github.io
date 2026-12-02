@@ -27,7 +27,7 @@ author:
   name             : "Mohammad El-Musleh"
   pronouns         : # "He/Him"  
   bio              : "Software Engineer | Robotics Master's Student"
-  location         : "Cham, Bavaria, Germany (relocatable)"
+  location         : "Germany"
   employer         : # Name of the company or the institution
   uri              : #"elmusleh.site"
   email            : "elmusleh.mohammad@gmail.com" 
@@ -84,9 +84,9 @@ publication_category:
   books:
     title: 'Books'
   manuscripts:
-    title: 'Journal Articles'    
+    title: "Master's Thesis"
   conferences:
-    title: 'Conference Papers'
+    title: 'Research Papers'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews

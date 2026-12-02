@@ -4,7 +4,7 @@ excerpt: "Open-source cross-browser extension live in the Chrome, Firefox, and E
 collection: projects
 date: 2026-09-15
 authors: ["Mohammad El Musleh"]
-tags: [TypeScript, Svelte, Next.js, Supabase, WebExtension, CI/CD, GitHub Actions, Encryption, Open-Source]
+tags: [TypeScript, Svelte, Next.js, Supabase, CI/CD, GitHub Actions, AI-Assisted Development]
 ---
 
 <div class="notice--info" markdown="1">

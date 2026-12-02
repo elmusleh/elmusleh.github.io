@@ -2,22 +2,22 @@
 title: "Transformation of UML State Machine Diagram into Graph Database to Generate Test Cases"
 collection: publications
 category: manuscripts
-excerpt: "A proof-of-concept is implemented to demonstrate the proposed framework. By using a dedicated schema, the fetched data is matched with the expected results. The results prove that the transformation method and the proposed framework have a good potential to be developed and evaluated with a realistic test from the industry practice."
+excerpt: "Master's thesis with Uppsala University & NEVS AB introducing a Neo4j, Python, and GraphQL toolchain to transform UML state machines into graph models for automated automotive test-case generation."
 date: 2020-11-11
-venue: 'uu.diva-portal.org'
-paperurl: 'https://www.diva-portal.org/smash/get/diva2:1503406/FULLTEXT01.pdf'
-citation: "El Musleh, M. (2020). Transformation of UML State Machine Diagram into Graph Database to Generate Test Cases (Dissertation)."
+venue: "Uppsala University & NEVS AB (DiVA)"
+paperurl: "https://www.diva-portal.org/smash/get/diva2:1503406/FULLTEXT01.pdf"
+citation: "El Musleh, M. (2020). Transformation of UML State Machine Diagram into Graph Database to Generate Test Cases (Master's Thesis, Uppsala University & NEVS AB)."
 bibtexurl: "/files/publications/2020/bibtex-ElMusleh2020UML.bib"
 authors: ["Mohammad El Musleh"]
-tags: [requirement, test data, UML, state machine diagram, black-box testing, test case generation, Neo4j, GraphQL API]
+tags: [UML, State Machine, Neo4j, GraphQL, Python, React, Requirements Traceability, Unit Testing]
 ---
 
-The manual approach in software testing is considered as expensive, error-prone, and time-consuming activity since it depends highly on the test engineers. As well, the process of software testing requires proper planning and resources to design the test cases. For this reason, any approach that can be used to enhance or automate the current testing process is necessary.
+Manual software test design is costly, time-consuming, and heavily dependent on individual test engineers. This Master's thesis—completed at Uppsala University in collaboration with **NEVS AB**—introduces a structured approach to transform {% include skill.html text="UML" %} behavioral {% include skill.html text="State Machine" %} diagrams into a {% include skill.html text="Neo4j" %} graph database and automatically generate test cases from requirement specifications.
 
-This thesis introduces an approach to transform the Unified Modeling Language (UML) behavioral state machines diagram into a graph database inside Neo4j, a graph database software. Moreover, a framework is proposed that fetches test data from the graph database.
+## Architecture & Validation
 
-Based on the similarity between the state machine notation and the nodes and edges (with properties) in graph databases, a set of rules for representation is presented in this thesis. Along with a framework based on GRANDstack (full-stack framework), the framework should use the pre-built graph database together with other technologies to generate test cases from the inserted requirements specification.
+- Mapped state-machine transitions, guards, and states onto graph nodes and edges with explicit transformation rules.
+- Implemented a proof-of-concept toolchain using {% include skill.html text="Neo4j" %}, {% include skill.html text="GraphQL" %}, {% include skill.html text="Python" %}, and {% include skill.html text="React" %}.
+- Validated the framework and methodology on demonstration models; the published thesis has since been cited by other researchers.
 
-A proof-of-concept is implemented to demonstrate the proposed framework. By using a dedicated schema, the fetched data is matched with the expected results. The results prove that the transformation method and the proposed framework have a good potential to be developed and evaluated with a realistic test from the industry practice. 
-
-[The source code is available in Github.](https://github.com/elmusleh/uml-req2test)
+- **Source Code:** [github.com/elmusleh/uml-req2test](https://github.com/elmusleh/uml-req2test)

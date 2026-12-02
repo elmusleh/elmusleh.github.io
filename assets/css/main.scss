@@ -77,6 +77,55 @@ html[data-theme="dark"] {
   margin-top: 10px;
 }
 
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.skills-group__title {
+  margin: 0 0 6px;
+  font-size: 0.86em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--skill-accent);
+}
+
+.skills-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skills-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.page__skills {
+  margin-top: 1.5em;
+}
+
+.skill-collection-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 0.72em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background-color: var(--skill-badge-bg);
+  color: var(--skill-accent);
+  border: 1px solid var(--skill-badge-border);
+  vertical-align: middle;
+}
+
 .cv-skill-badge {
   background-color: var(--skill-badge-bg);
   color: var(--skill-badge-color);

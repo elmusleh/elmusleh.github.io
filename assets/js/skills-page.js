@@ -234,6 +234,7 @@
       var skillItem = {
         title: sanitizeText(doc.title) || 'Untitled',
         venue: sanitizeText(doc.venue) || '',
+        collection: sanitizeText(doc.collection) || '',
         url: Utils.isValidUrl(doc.url) ? doc.url : '#',
         date: doc.date || null
       };
@@ -272,7 +273,9 @@
 
         // Parse URL parameters for filtering
         var activeTag = parseUrlTag();
-        var keysToRender = Object.keys(map).sort(function(a, b) { return b.localeCompare(a); });
+        var keysToRender = Object.keys(map).sort(function(a, b) {
+          return map[b].length - map[a].length || a.localeCompare(b);
+        });
         var isFiltered = false;
 
         // Handle tag filtering
@@ -388,12 +391,12 @@
      */
     function normalizeProgrammingLanguage(language) {
       if (!language || typeof language !== 'string') return '';
-      
+
       return language.toLowerCase()
-        .replace(/\s+/g, '') // Remove spaces
-        .replace(/[+#]/g, '') // Remove + and # symbols for matching
-        .replace(/\(programming language\)/g, '') // Remove suffix
-        .replace(/\(language\)/g, '') // Remove suffix
+        .replace(/\(programming language\)/g, '')
+        .replace(/\(language\)/g, '')
+        .replace(/\bprogramming\b/g, '')
+        .replace(/\s+/g, '')
         .trim();
     }
 
@@ -431,7 +434,7 @@
       var header = document.createElement('h2');
       header.id = 'skill-' + encodeURIComponent(skillName);
       header.className = 'skill-section__title';
-      header.textContent = Utils.escapeHtml(skillName);
+      header.textContent = skillName;
       
       if (isFiltered) {
         header.setAttribute('role', 'heading');
@@ -486,8 +489,15 @@
         link.setAttribute('tabindex', '-1');
       }
 
+      if (item.collection) {
+        var colBadge = document.createElement('span');
+        colBadge.className = 'skill-collection-badge';
+        colBadge.textContent = item.collection;
+        li.appendChild(colBadge);
+      }
+
       var titleSpan = document.createElement('strong');
-      titleSpan.textContent = Utils.escapeHtml(item.title);
+      titleSpan.textContent = item.title;
       link.appendChild(titleSpan);
       
       li.appendChild(link);
@@ -495,7 +505,7 @@
       if (item.venue) {
         var venueSpan = document.createElement('span');
         venueSpan.className = 'skill-section__venue';
-        venueSpan.textContent = ' \u2014 ' + Utils.escapeHtml(item.venue);
+        venueSpan.textContent = ' \u2014 ' + item.venue;
         li.appendChild(venueSpan);
       }
 

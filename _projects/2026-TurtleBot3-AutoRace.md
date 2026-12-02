@@ -4,7 +4,7 @@ excerpt: "Autonomous driving simulation for DIT Advanced Methods in Robotics (MR
 collection: projects
 date: 2026-11-10
 authors: ["Mohammad El Musleh"]
-tags: [Robotics, ROS 2, Autonomous Driving, Gazebo, Computer Vision, SIFT, RANSAC, LiDAR, Simulation, Docker, CI/CD, Python, C++]
+tags: [ROS 2, Gazebo, Computer Vision, Autonomous Navigation, Docker, CI/CD, GitHub Actions, Python, C++, AI-Assisted Development]
 ---
 
 <div class="notice--info" markdown="1">

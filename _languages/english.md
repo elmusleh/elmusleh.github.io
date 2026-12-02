@@ -1,11 +1,11 @@
 ---
 title: "English"
 collection: languages
-proficiency: "Proficient"
+proficiency: "Fluent (C1)"
 level_order: 2
 date: 2011-01-01
-excerpt: "Professional English proficiency across technical writing, collaboration, and presentations."
-tags: [English, Technical Communication]
+excerpt: "Fluent professional English across engineering collaboration, technical documentation, and presentations."
+tags: [English]
 ---
 
-I use English professionally for software engineering collaboration, technical documentation, and stakeholder communication.
+I work fluently in English across international engineering teams, technical documentation, customer communication, and academic research (English-taught M.Sc. at Uppsala University and M.Eng. at Deggendorf Institute of Technology).

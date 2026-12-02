@@ -5,7 +5,7 @@ collection: projects
 date: 2020-09-01
 # paperurl: ""
 authors: ["Mohammad El Musleh"]
-tags: [STM32, Embedded Systems, MCU, Control System, Model-Based Design, Simulink, MATLAB, Embedded Coder, C++, Keil uVision, STM32CubeMX, HIL Testing, MIL Testing, State Machine]
+tags: [STM32, ARM Cortex-M, FreeRTOS, Embedded Systems, Model-Based Design, Simulink, MATLAB, C++, State Machine, MIL/HIL Testing]
 ---
 
 <div class="notice--info" markdown="1">
