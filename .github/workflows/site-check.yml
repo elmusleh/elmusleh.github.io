@@ -26,10 +26,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Check JS syntax
+      - name: Check JS syntax & skill URL matching
         run: |
           node --check assets/js/skills-cloud.js
           node --check assets/js/skills-page.js
+          node scripts/test_skills_links.mjs
 
       - name: Verify skills-feed.json is up to date
         run: python3 scripts/generate_skills_feed.py --check

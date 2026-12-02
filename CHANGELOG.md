@@ -2,6 +2,11 @@
 
 ## 2026-12-02
 
+- **Skills URL CI test, keyboard shortcuts, award verification links & preferences**:
+  - Added `scripts/test_skills_links.mjs` (12 decode/match cases + anti-collision assertions) and wired it into `.github/workflows/site-check.yml`.
+  - Added `/` (focus) and `Escape` (clear) keyboard shortcuts to the `/skills/` live search bar (`assets/js/skills-page.js`).
+  - Added LinkedIn `verification_url` proof links to both 2026 1st-place award pages (`2026-09-20-iaa-transportation-hackathon.md`, `2026-06-15-ai-robotics-hackathon-berlin.md`).
+  - Recorded single-source-of-truth and no-photo-upload preferences in `PREFERENCES.md` and pruned completed/declined entries from `SUGGESTIONS.md`.
 - **Skill link decoding fix, live `/skills/` search, parity checker & weekly link audit**:
   - Fixed multi-word skill URL decoding in `assets/js/skills-page.js` (`raw.replace(/\+/g, ' ')` before `decodeURIComponent`), fixing Liquid `cgi_escape` links such as `?tag=Vector+CANalyzer`, `?tag=CAN+Bus`, and `?tag=ROS+2` while keeping `C%2B%2B` (`C++`) and `C%23` (`C#`) intact.
   - Added a live client-side search/filter bar with clear button and live match counter to `/skills/` (`assets/js/skills-page.js`, `assets/css/main.scss`).

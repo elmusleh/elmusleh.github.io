@@ -17,7 +17,7 @@
    Reason Deferred: Requires CI setup.
 
 3. Convert portfolio images to WebP and use responsive srcset. — Priority 60% (Nice to have) [Performance]
-   What: Optimize images for faster page loads.
+   What: Optimize existing images for faster page loads.
    Why: Improves Lighthouse performance score.
    How: Use an image optimization script and update templates.
    Status: ⏳ Unimplemented
@@ -51,37 +51,23 @@
    Status: ⏳ Unimplemented
    Reason Deferred: Minor polish.
 
-8. Add real hardware photos (CareArm arm, JETANK robot, self-balancing Tumbller bench) to `_projects/`. — Priority 74% (High value) [Professionalism]
-   What: Store compressed hardware photos in `images/projects/` and embed them in the `CareArm`, `JETANK`, and `VEGA` project pages.
-   Why: Recruiters clicking from your Work Samples PDF or CV immediately see physical proof of your hands-on robotics builds alongside the technical write-ups.
-   How: Resize photos to ~1200px width in `images/projects/` and add `![caption](/images/projects/<file>.jpg)` near the top of each project page.
+8. Add `rel="noopener noreferrer"` automatically to external links on portfolio pages. — Priority 62% (Nice to have) [Security]
+   What: Ensure external links opening in new tabs or referencing third-party hosts include `rel="noopener noreferrer"` per `GUIDELINES.md`.
+   Why: Prevents reverse-tabnabbing and aligns with the repository's documented link standard.
+   How: Add `rel="noopener noreferrer"` in `_includes/author-profile.html` and external link templates.
    Status: ⏳ Unimplemented
-   Reason Deferred: Hardware photos are not yet stored in the repository.
+   Reason Deferred: Awaiting user prioritization.
 
-9. Attach public certificate PDFs/images to the 2026 IAA Transportation and Hacklab Berlin award pages. — Priority 60% (Nice to have) [Professionalism]
-   What: Place exported certificate files under `files/certifications/award/` and link them from the two new 2026 award pages.
-   Why: Gives visitors direct visual proof of both 1st-place wins alongside the Black Forest and Carlsberg certificates.
-   How: Copy the certificate files into `files/certifications/award/` and add download links to both Markdown files.
+9. Add an RSS/JSON feed validation check to `.github/workflows/site-check.yml`. — Priority 50% (Nice to have) [Best practices]
+   What: Validate `_data/navigation.yml` and `_pages/` permalinks in CI to catch duplicate permalinks or dead internal nav routes.
+   Why: Catches broken header navigation links before they deploy to GitHub Pages.
+   How: Extend the Python validation block in `site-check.yml` to verify every URL in `_data/navigation.yml` resolves to a page permalink.
    Status: ⏳ Unimplemented
-   Reason Deferred: Certificate files are not yet placed in `files/certifications/award/`.
+   Reason Deferred: Awaiting user prioritization.
 
-10. Add a unit test file for `assets/js/skills-page.js` URL parsing and matching to `.github/workflows/site-check.yml`. — Priority 68% (Nice to have) [Best practices]
-    What: Run a small Node test in CI verifying `cgi_escape`-encoded tags (`Vector+CANalyzer`, `C%2B%2B`, `C%23`, `CI%2FCD`, `C`) decode and match exact keys in `assets/skills-feed.json`.
-    Why: Prevents regressions like the `+`-as-space decoding bug from breaking multi-word skill links in future edits.
-    How: Save a `scripts/test_skills_links.mjs` script and invoke `node scripts/test_skills_links.mjs` inside `site-check.yml`.
-    Status: ⏳ Unimplemented
-    Reason Deferred: Awaiting user prioritization.
-
-11. Add keyboard shortcut (`/`) to focus the `/skills/` search bar and Esc to clear it. — Priority 42% (Nice to have) [UX]
-    What: Let technical visitors press `/` on `/skills/` to jump into the live search box and `Escape` to reset the filter.
-    Why: Small developer-friendly touch that makes browsing 96 skills effortless.
-    How: Attach a lightweight `keydown` listener inside `createSearchControls` in `assets/js/skills-page.js`.
+10. Add a print-friendly `@media print` stylesheet for `elmusleh.github.io`. — Priority 48% (Nice to have) [Professionalism]
+    What: Hide the top nav, footer, and interactive search controls when someone prints a profile or project page to PDF.
+    Why: Produces clean, readable PDF printouts if a recruiter saves a project page directly from the browser.
+    How: Add a compact `@media print` block at the bottom of `assets/css/main.scss`.
     Status: ⏳ Unimplemented
     Reason Deferred: Minor polish; awaiting user prioritization.
-
-12. Run `scripts/check_profile_parity.py` automatically from `career-hub/scripts/run_tests.sh` when `elmusleh.github.io` is present locally. — Priority 66% (Nice to have) [Best practices]
-    What: Add an optional parity check hook in `career-hub` so whenever you edit `CANDIDATE_PROFILE.md` or `cv/src/body.tex`, you immediately see if `elmusleh.github.io` needs a matching update.
-    Why: Keeps both repositories permanently synchronized as one unified personal record.
-    How: Invoke `~/dev/elmusleh.github.io/scripts/check_profile_parity.py` from a small wrapper test when the sibling repo exists.
-    Status: ⏳ Unimplemented
-    Reason Deferred: Awaiting user prioritization.

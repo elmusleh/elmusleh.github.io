@@ -569,7 +569,7 @@
       var input = document.createElement('input');
       input.type = 'search';
       input.className = 'skills-search__input';
-      input.placeholder = 'Filter skills or pages (e.g. ROS 2, CAN Bus, C++, STM32)...';
+      input.placeholder = 'Filter skills or pages (e.g. ROS 2, CAN Bus, C++ — press / to focus)...';
       input.setAttribute('aria-label', 'Filter technical skills or linked pages');
 
       var clearBtn = document.createElement('button');
@@ -589,6 +589,23 @@
       }
 
       input.addEventListener('input', handleChange);
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && input.value) {
+          e.preventDefault();
+          input.value = '';
+          handleChange();
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var tag = document.activeElement && document.activeElement.tagName;
+          var editable = document.activeElement && document.activeElement.isContentEditable;
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !editable) {
+            e.preventDefault();
+            input.focus();
+          }
+        }
+      });
       clearBtn.addEventListener('click', function() {
         input.value = '';
         handleChange();
