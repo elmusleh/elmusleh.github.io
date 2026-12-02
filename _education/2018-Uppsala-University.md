@@ -8,8 +8,7 @@ layout: single
 bullets:
   - "Core coursework: Real-Time Systems, Microcontroller Programming, Control Systems, and Wireless Sensor Networks."
   - "Master's thesis with NEVS AB: Transformation of UML State Machine into Graph Database for Automated Test Generation."
-tags: [Embedded Systems, C, C++, FreeRTOS, STM32, ARM Cortex-M, MATLAB, Simulink, Control Systems, Signal Processing, Real-Time Systems, Sensor Fusion]
----
+tags: ["ARM Cortex-M", "C", "C++", "Control Systems", "Embedded Systems", "FreeRTOS", "MATLAB", "Model-Based Design", "Real-Time Systems", "Sensor Fusion", "Signal Processing", "Simulink", "State Machine", "STM32", "UML"]---
 
 Completed the **M.Sc. in Embedded Systems** at Uppsala University, Sweden.
 

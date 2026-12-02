@@ -9,8 +9,10 @@
       "Autonomous Navigation",
       "C++",
       "Computer Vision",
+      "Control Systems",
       "Embedded Systems",
       "Gazebo",
+      "Machine Learning",
       "Nav2",
       "PID Control",
       "Python",
@@ -26,6 +28,7 @@
     "date": "2026-11-22",
     "url": "/projects/2026-CareArm-Voice-Controlled-Feeding-Robot/",
     "tags": [
+      "AprilTag",
       "Claude",
       "Computer Vision",
       "LLM",
@@ -51,6 +54,7 @@
       "Docker",
       "Gazebo",
       "GitHub Actions",
+      "LiDAR",
       "Nav2",
       "Python",
       "ROS 2",
@@ -73,8 +77,20 @@
       "Docker",
       "Gazebo",
       "GitHub Actions",
+      "LiDAR",
       "Python",
       "ROS 2"
+    ]
+  },
+  {
+    "title": "1st Place: BYOD Smart Automation Hackathon (IAA Transportation)",
+    "venue": "IAA Transportation / prototype.club",
+    "collection": "Certification",
+    "date": "2026-09-20",
+    "url": "/certifications/2026-09-20-iaa-transportation-hackathon/",
+    "tags": [
+      "AI-Assisted Development",
+      "Python"
     ]
   },
   {
@@ -106,6 +122,7 @@
       "Flask",
       "Python",
       "React",
+      "REST API",
       "SQLite"
     ]
   },
@@ -127,6 +144,62 @@
     ]
   },
   {
+    "title": "Google AI Professional Certificate",
+    "venue": "Google",
+    "collection": "Certification",
+    "date": "2026-06-15",
+    "url": "/certifications/2026-06-15-google-ai-professional-certificate/",
+    "tags": [
+      "AI-Assisted Development",
+      "Generative AI",
+      "LLM",
+      "Machine Learning",
+      "Prompt Engineering"
+    ]
+  },
+  {
+    "title": "1st Place: AI & Robotics Hackathon Berlin (Smart Robotics Track)",
+    "venue": "Hacklab Berlin",
+    "collection": "Certification",
+    "date": "2026-06-15",
+    "url": "/certifications/2026-06-15-ai-robotics-hackathon-berlin/",
+    "tags": [
+      "Autonomous Navigation",
+      "Computer Vision",
+      "MuJoCo",
+      "NVIDIA Jetson",
+      "PID Control",
+      "Python",
+      "Robot Arm",
+      "State Machine"
+    ]
+  },
+  {
+    "title": "Escaping the Cloud: A Complete Guide to Transitioning from Google Photos",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2026-05-14",
+    "url": "/posts/complete-transition-from-google-photos/",
+    "tags": [
+      "Linux",
+      "Python"
+    ]
+  },
+  {
+    "title": "Black Forest Hackathon May 2026",
+    "venue": "BadenCampus and Black Forest Innovation GmbH",
+    "collection": "Certification",
+    "date": "2026-05-10",
+    "url": "/certifications/2026-05-10-black-forest-hackathon/",
+    "tags": [
+      "AI-Assisted Development",
+      "C++",
+      "Git",
+      "JavaScript",
+      "Python"
+    ]
+  },
+  {
     "title": "Agnes Prototype: AI-Powered Raw Material Sourcing (Spherecast Hackathon)",
     "venue": "",
     "collection": "Project",
@@ -134,10 +207,10 @@
     "url": "/projects/2026-Agnes-Global-Suppliers-for-Spherecast/",
     "tags": [
       "AI-Assisted Development",
-      "BM25",
       "FAISS",
       "Generative AI",
       "LLM",
+      "Playwright",
       "Python",
       "RAG",
       "SQLite"
@@ -156,8 +229,100 @@
       "Git",
       "JavaScript",
       "LLM",
+      "Node.js",
       "PostgreSQL",
       "React"
+    ]
+  },
+  {
+    "title": "Smart Voice Dictation on Linux: Automatically Detect Keyboard Layout",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2026-03-20",
+    "url": "/posts/nerd-dictation-auto-switch-languages/",
+    "tags": [
+      "Bash",
+      "Linux",
+      "Python",
+      "Whisper"
+    ]
+  },
+  {
+    "title": "Eclipse XFSC Orchestration Engine Workshop (ORCE / FAP)",
+    "venue": "FACIS Connect / GAIA-X",
+    "collection": "Certification",
+    "date": "2026-03-15",
+    "url": "/certifications/2026-03-15-eclipse-xfsc-orse-workshop/",
+    "tags": [
+      "Eclipse XFSC",
+      "Node-RED"
+    ]
+  },
+  {
+    "title": "Note-taking is a hobby, not a tool! Why I'm dismantling 13+ years of digital hoarding to actually get work done.",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2026-02-15",
+    "url": "/posts/note-taking-is-a-hobby/",
+    "tags": [
+      "Python"
+    ]
+  },
+  {
+    "title": "Prompt Engineering in Python, with GPT, and the OpenAI API",
+    "venue": "Packt",
+    "collection": "Certification",
+    "date": "2025-03-13",
+    "url": "/certifications/2025-03-13-prompt-engineering-python/",
+    "tags": [
+      "Generative AI",
+      "Machine Learning",
+      "Prompt Engineering",
+      "Python"
+    ]
+  },
+  {
+    "title": "Generative AI and LLMs: Architecture and Data Preparation",
+    "venue": "IBM",
+    "collection": "Certification",
+    "date": "2025-03-13",
+    "url": "/certifications/2025-03-13-generative-ai-llms-architecture/",
+    "tags": [
+      "Generative AI",
+      "LLM",
+      "Machine Learning"
+    ]
+  },
+  {
+    "title": "Generative AI: Prompt Engineering Basics",
+    "venue": "IBM, Skills Network",
+    "collection": "Certification",
+    "date": "2025-03-11",
+    "url": "/certifications/2025-03-11-generative-ai-prompt-engineering-basics/",
+    "tags": [
+      "Generative AI",
+      "Prompt Engineering"
+    ]
+  },
+  {
+    "title": "Generative AI: Introduction and Applications",
+    "venue": "Skills Network",
+    "collection": "Certification",
+    "date": "2025-03-11",
+    "url": "/certifications/2025-03-11-generative-ai-introduction-applications/",
+    "tags": [
+      "Generative AI",
+      "Machine Learning"
+    ]
+  },
+  {
+    "title": "GitHub Copilot & ChatGPT for Devs - Code Smarter in 2024",
+    "venue": "Packt",
+    "collection": "Certification",
+    "date": "2025-03-07",
+    "url": "/certifications/2025-03-07-github-copilot-chatgpt-devs/",
+    "tags": [
+      "AI-Assisted Development"
     ]
   },
   {
@@ -184,23 +349,80 @@
     ]
   },
   {
+    "title": "CodinGame C++ Certification",
+    "venue": "CodinGame by CoderPad",
+    "collection": "Certification",
+    "date": "2024-06-27",
+    "url": "/certifications/2024-06-27-codingame-cpp-certification/",
+    "tags": [
+      "C++"
+    ]
+  },
+  {
+    "title": "CodinGame C Certification",
+    "venue": "CodinGame by CoderPad",
+    "collection": "Certification",
+    "date": "2024-06-27",
+    "url": "/certifications/2024-06-27-codingame-c-certification/",
+    "tags": [
+      "C",
+      "Embedded Systems"
+    ]
+  },
+  {
+    "title": "CodinGame C# Certification",
+    "venue": "CodinGame by CoderPad",
+    "collection": "Certification",
+    "date": "2024-06-23",
+    "url": "/certifications/2024-06-23-codingame-csharp-certification/",
+    "tags": [
+      ".NET",
+      "C#",
+      "OOP"
+    ]
+  },
+  {
+    "title": "My Raspberry Pi Homelab: From Zero to Self-Hosted",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2024-03-09",
+    "url": "/posts/my-raspberry-pi-homelab-journey/",
+    "tags": [
+      "Bash",
+      "Bluetooth",
+      "Docker",
+      "Linux",
+      "Penetration Testing",
+      "Raspberry Pi"
+    ]
+  },
+  {
+    "title": "Linux Post-Install: My Essential Setup Guide",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2024-03-09",
+    "url": "/posts/linux-post-install-essentials/",
+    "tags": [
+      "Bash",
+      "Git",
+      "Linux",
+      "Photoshop",
+      "Whisper"
+    ]
+  },
+  {
     "title": "Decentralized Credit Risk Engine: Smart Contract & Automated Settlement System",
     "venue": "",
     "collection": "Project",
     "date": "2023-05-01",
     "url": "/projects/2023-Decentralized-Credit-Risk-Engine/",
     "tags": [
-      "Behavioral Risk Modeling",
-      "Blockchain",
-      "Browserify",
       "Ethereum",
-      "Ganache",
+      "Git",
       "JavaScript",
       "Node.js",
       "Smart Contracts",
-      "Solidity",
-      "Truffle",
-      "Web3.js"
+      "Solidity"
     ]
   },
   {
@@ -247,10 +469,55 @@
       "Embedded Systems",
       "Git",
       "Jira",
+      "Multithreading",
       "OOP",
       "Python",
       "SOLID Principles",
       "Vector CANalyzer"
+    ]
+  },
+  {
+    "title": "Introduction to Pointers and Memory Management in C/C++",
+    "venue": "Anirudh Balasubramanian",
+    "collection": "Certification",
+    "date": "2020-12-03",
+    "url": "/certifications/2020-12-03-introduction-pointers-memory-management/",
+    "tags": [
+      "C",
+      "C++",
+      "Embedded Systems"
+    ]
+  },
+  {
+    "title": "C++ Application Development",
+    "venue": "Anirudh Balasubramanian",
+    "collection": "Certification",
+    "date": "2020-12-02",
+    "url": "/certifications/2020-12-02-cpp-application-development/",
+    "tags": [
+      "C++"
+    ]
+  },
+  {
+    "title": "Object Oriented Programming With C++",
+    "venue": "Piroz Amin",
+    "collection": "Certification",
+    "date": "2020-11-24",
+    "url": "/certifications/2020-11-24-object-oriented-programming-cpp/",
+    "tags": [
+      "C++",
+      "OOP"
+    ]
+  },
+  {
+    "title": "C++ Classes and Objects",
+    "venue": "David Dalsveen",
+    "collection": "Certification",
+    "date": "2020-11-24",
+    "url": "/certifications/2020-11-24-cpp-classes-objects/",
+    "tags": [
+      "C++",
+      "OOP"
     ]
   },
   {
@@ -284,11 +551,14 @@
       "Embedded Systems",
       "FreeRTOS",
       "MATLAB",
+      "Model-Based Design",
       "Real-Time Systems",
       "Sensor Fusion",
       "Signal Processing",
       "Simulink",
-      "STM32"
+      "State Machine",
+      "STM32",
+      "UML"
     ]
   },
   {
@@ -299,11 +569,11 @@
     "url": "/projects/2019-Elevator-Control-System-using-STM32/",
     "tags": [
       "ARM Cortex-M",
+      "C",
       "C++",
-      "Embedded Coder",
+      "Control Systems",
       "Embedded Systems",
       "FreeRTOS",
-      "GPIO",
       "Keil μVision",
       "MATLAB",
       "MIL/HIL Testing",
@@ -311,6 +581,29 @@
       "Simulink",
       "State Machine",
       "STM32"
+    ]
+  },
+  {
+    "title": "JavaScript ES6",
+    "venue": "David Joseph Katz",
+    "collection": "Certification",
+    "date": "2020-07-09",
+    "url": "/certifications/2020-07-09-javascript-es6/",
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "React"
+    ]
+  },
+  {
+    "title": "JavaScript Essentials",
+    "venue": "Lawrence Turton",
+    "collection": "Certification",
+    "date": "2020-07-07",
+    "url": "/certifications/2020-07-07-javascript-essentials/",
+    "tags": [
+      "Hardware Troubleshooting",
+      "JavaScript"
     ]
   },
   {
@@ -351,23 +644,53 @@
     ]
   },
   {
+    "title": "Git Started with GitHub",
+    "venue": "Jason Taylor",
+    "collection": "Certification",
+    "date": "2019-08-04",
+    "url": "/certifications/2019-08-04-git-started-github/",
+    "tags": [
+      "CI/CD",
+      "Git",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "title": "Machine Learning A-Z™: Hands-On Python & R In Data Science",
+    "venue": "SuperDataScience, Hadelin de Ponteves, Kirill Eremenko",
+    "collection": "Certification",
+    "date": "2019-06-30",
+    "url": "/certifications/2019-06-30-machine-learning-a-z/",
+    "tags": [
+      "Machine Learning",
+      "Python"
+    ]
+  },
+  {
     "title": "Slidarr: A Resistance-Sensing MIDI Musical Instrument",
     "venue": "",
     "collection": "Project",
     "date": "2019-05-23",
     "url": "/projects/2019-Slidarr-Musical-Instrument/",
     "tags": [
-      "ADC",
       "Arduino",
       "ARM Cortex-M",
       "C",
       "Embedded Systems",
       "MATLAB",
       "MIDI",
-      "Pitchbend",
-      "Resistance Sensing",
-      "Signal Processing",
-      "TM4C"
+      "Signal Processing"
+    ]
+  },
+  {
+    "title": "3D Printing Workshop",
+    "venue": "Engineer to Engineer (E2E) Uppsala",
+    "collection": "Certification",
+    "date": "2019-04-02",
+    "url": "/certifications/2019-04-02-3d-printing-workshop/",
+    "tags": [
+      "3D Printing",
+      "Hardware Troubleshooting"
     ]
   },
   {
@@ -379,7 +702,6 @@
     "tags": [
       "C",
       "C++",
-      "Computer Engineering",
       "Linux",
       "OOP",
       "Python",
@@ -393,10 +715,40 @@
     "date": "2018-05-17",
     "url": "/projects/2018-E-GPU-Using-Mini-PCI-Express-Card-Slot/",
     "tags": [
-      "GPU",
-      "Hardware Setup",
-      "PCIe",
-      "Performance Benchmarking"
+      "PCIe"
+    ]
+  },
+  {
+    "title": "Ethical Hacking from Scratch to Advanced Technique",
+    "venue": "Mohamed Atef",
+    "collection": "Certification",
+    "date": "2017-09-02",
+    "url": "/certifications/2017-09-02-ethical-hacking-scratch-advanced/",
+    "tags": [
+      "Burp Suite",
+      "Network Security",
+      "Penetration Testing"
+    ]
+  },
+  {
+    "title": "10 Things you must know in Photoshop",
+    "venue": "Instructor HU Shahir",
+    "collection": "Certification",
+    "date": "2017-07-13",
+    "url": "/certifications/2017-07-13-photoshop-essentials/",
+    "tags": [
+      "Photoshop"
+    ]
+  },
+  {
+    "title": "Learn Burp Suite, the Nr. 1 Web Hacking Tool",
+    "venue": "Geri Revay",
+    "collection": "Certification",
+    "date": "2017-07-12",
+    "url": "/certifications/2017-07-12-learn-burp-suite/",
+    "tags": [
+      "Burp Suite",
+      "Penetration Testing"
     ]
   },
   {
@@ -406,10 +758,41 @@
     "date": "2017-07-01",
     "url": "/experience/2017.07-Global-Integrated-Solution/",
     "tags": [
-      "Hardware Setup",
-      "Network Installation",
-      "TCP/IP",
-      "Troubleshooting"
+      "Hardware Troubleshooting",
+      "Networking",
+      "TCP/IP"
+    ]
+  },
+  {
+    "title": "Website Hacking/Penetration Testing From Scratch",
+    "venue": "Zaid Sabih",
+    "collection": "Certification",
+    "date": "2017-06-16",
+    "url": "/certifications/2017-06-16-website-hacking-penetration-testing/",
+    "tags": [
+      "Burp Suite",
+      "Penetration Testing"
+    ]
+  },
+  {
+    "title": "Network Hacking From Scratch (WiFi & Wired)",
+    "venue": "Zaid Sabih, iSecur1ty LLC",
+    "collection": "Certification",
+    "date": "2017-02-07",
+    "url": "/certifications/2017-02-07-network-hacking-wifi-wired/",
+    "tags": [
+      "Network Security",
+      "Penetration Testing"
+    ]
+  },
+  {
+    "title": "How Hackers Infiltrate Computers Using Trojans",
+    "venue": "Nikhil Parekh",
+    "collection": "Certification",
+    "date": "2017-01-12",
+    "url": "/certifications/2017-01-12-hackers-infiltrate-computers-trojans/",
+    "tags": [
+      "Network Security"
     ]
   },
   {
@@ -419,10 +802,37 @@
     "date": "2016-07-01",
     "url": "/experience/2016.07-Global-Integrated-Solution/",
     "tags": [
-      "Hardware Setup",
-      "Network Installation",
-      "TCP/IP",
-      "Troubleshooting"
+      "Hardware Troubleshooting",
+      "TCP/IP"
+    ]
+  },
+  {
+    "title": "Getting Started with Penetration Testing: My Early Notes",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2016-01-01",
+    "url": "/posts/Hacking-Penetration-Testing-Notes/",
+    "tags": [
+      "Bash",
+      "Burp Suite",
+      "JavaScript",
+      "Linux",
+      "Network Security",
+      "Penetration Testing",
+      "Python"
+    ]
+  },
+  {
+    "title": "Wi-Fi Hacking Guide (Kali Linux 2.0)",
+    "venue": "",
+    "collection": "Blog",
+    "date": "2015-03-14",
+    "url": "/posts/Hack-WiFi-using-(Kali-Linux-2.0)/",
+    "tags": [
+      "Bash",
+      "Linux",
+      "Network Security",
+      "Penetration Testing"
     ]
   }
 ]

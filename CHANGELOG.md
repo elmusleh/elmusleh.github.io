@@ -2,6 +2,12 @@
 
 ## 2026-12-02
 
+- **Auto-detected technical skills, CI checks & zero-removal single-source-of-truth polish**:
+  - Upgraded `scripts/generate_skills_feed.py` with boundary-safe regex auto-detection across all 6 collections (`experience`, `projects`, `publications`, `education`, `certifications`, `posts`), `--sync-tags` front-matter synchronization (58 documents, 96 canonical technical skills), and `--check` CI verification.
+  - Fixed `assets/js/skills-page.js` substring fallback bug that caused unrelated skill tags containing `"c"` to falsely resolve to `"C"`.
+  - Restored `_certifications/2014-09-01-half-tuition-scholarship.md` with accurate tuition-reduction framing (zero removals from personal record) and added dedicated 2026 award pages (`2026-09-20-iaa-transportation-hackathon.md`, `2026-06-15-ai-robotics-hackathon-berlin.md`).
+  - Exposed `Projects`, `Publications`, `Certifications`, `Skills`, and `Blog Posts` in `_data/navigation.yml`; organized secondary personal profiles under a collapsible `More profiles` toggle in `_includes/author-profile.html` (keeping all personal links intact); organized earlier general courses under collapsible groups on `_pages/certifications.md`.
+  - Added `.github/workflows/site-check.yml` to enforce JS syntax, `skills-feed.json` freshness, YAML front matter, trailing newlines, and local asset links on every push/PR.
 - **Full profile alignment & UX fixes**:
   - Removed top CV/vCard/Calendly download bar from homepage (`_pages/about.md`), tightened executive summary, and removed the LLM N.B. note.
   - Fixed desktop sidebar horizontal scrollbar (`_sass/layout/_sidebar.scss`: `overflow-x: hidden` and desktop line wrapping) and shortened sidebar location to `Germany` (`_config.yml`).

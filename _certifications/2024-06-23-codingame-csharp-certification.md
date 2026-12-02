@@ -10,8 +10,7 @@ issued_by: "CodinGame by CoderPad"
 platform: "CodinGame"
 verification_url: "{{ base_path }}/files/certifications/CodinGame/Csharp_Certification.pdf"
 excerpt: "Professional C# programming certification validating advanced coding skills and modern .NET development practices."
-tags: ["C#", "Programming", "Certification", "Coding", "Problem Solving", ".NET"]
----
+tags: [".NET", "C#", "OOP"]---
 
 This certification validates advanced proficiency in C# programming and .NET development practices through comprehensive testing of coding skills, algorithmic thinking, and problem-solving abilities. The certification demonstrates expertise in modern C# development.
 

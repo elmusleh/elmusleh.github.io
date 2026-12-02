@@ -10,8 +10,7 @@ issued_by: "Lawrence Turton"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/JavaScript/JavaScript Essentials.pdf"
 excerpt: "Comprehensive JavaScript fundamentals course covering core concepts, DOM manipulation, and practical web development skills."
-tags: ["JavaScript", "Web Development", "DOM", "Programming", "Frontend Development"]
----
+tags: ["Hardware Troubleshooting", "JavaScript"]---
 
 This certification provides a solid foundation in JavaScript programming, covering essential concepts from basic syntax to practical web development applications. The course focuses on hands-on learning and real-world implementation.
 

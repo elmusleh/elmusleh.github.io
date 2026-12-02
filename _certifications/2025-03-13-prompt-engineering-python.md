@@ -10,8 +10,7 @@ issued_by: "Packt"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/TRCDEYMXF0QW"
 excerpt: "Advanced prompt engineering techniques using Python programming language with GPT models and OpenAI API integration."
-tags: ["Prompt Engineering", "Python", "GPT", "OpenAI API", "Generative AI", "Machine Learning"]
----
+tags: ["Generative AI", "Machine Learning", "Prompt Engineering", "Python"]---
 
 This certification covers advanced prompt engineering techniques, focusing on practical implementation using Python and the OpenAI API. The course provides comprehensive knowledge of crafting effective prompts for various AI applications and integrating GPT models into real-world solutions.
 

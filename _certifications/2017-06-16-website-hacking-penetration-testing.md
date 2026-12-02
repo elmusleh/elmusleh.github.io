@@ -10,8 +10,7 @@ issued_by: "Zaid Sabih"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/Hacking/Learn Website Hacking and Penetration Testing.pdf"
 excerpt: "Comprehensive course on website penetration testing covering vulnerability identification, exploitation techniques, and security assessment methodologies."
-tags: ["Website Hacking", "Penetration Testing", "Web Security", "Vulnerability Assessment", "Ethical Hacking"]
----
+tags: ["Burp Suite", "Penetration Testing"]---
 
 This certification provides comprehensive training in website penetration testing and ethical hacking techniques. The course covers the complete methodology for identifying and exploiting vulnerabilities in web applications.
 

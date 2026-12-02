@@ -87,7 +87,7 @@ No language entries available yet.
 
 ### Hackathon Awards
 
-- **1st Place: BYOD Smart Automation Hackathon** — IAA Transportation / prototype.club (*Sep 2026*)
+- [**1st Place: BYOD Smart Automation Hackathon**]({{ base_path }}/certifications/2026-09-20-iaa-transportation-hackathon/) — IAA Transportation / prototype.club (*Sep 2026*)
 - [**1st Place: AI & Robotics Hackathon (Smart Robotics Track)**]({{ base_path }}/projects/2026-JETANK-Autonomous-Bottle-Cap-Collector/) — Hacklab Berlin (*Jun 2026*)
 - [**3rd Place: SmartRegion Track (Black Forest Hackathon)**]({{ base_path }}/files/certifications/award/Black%20Forest%20Hackathon%20May%202026.pdf) — BadenCampus / Nagarro (*May 2026*)
 - [**1st Place: Carlsberg Hackathon**]({{ base_path }}/files/certifications/award/Carlsberg%E2%80%99s%20Hackathon.pdf) — Carlsberg Group (*Nov 2020*)

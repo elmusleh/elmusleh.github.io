@@ -7,8 +7,7 @@ collection: education
 layout: single
 bullets:
   - "Focus areas: Autonomous Mobile Systems (SLAM, Navigation), Robot Kinematics, ROS 2, Control Engineering, and Computer Vision."
-tags: [ROS 2, Nav2, Gazebo, SLAM, Autonomous Navigation, PID Control, Computer Vision, Sensor Fusion, Embedded Systems, Python, C++]
----
+tags: ["Autonomous Navigation", "C++", "Computer Vision", "Control Systems", "Embedded Systems", "Gazebo", "Machine Learning", "Nav2", "PID Control", "Python", "ROS 2", "Sensor Fusion", "SLAM"]---
 
 Currently pursuing the **M.Eng. in Intelligent Robotics** at Deggendorf Institute of Technology (Cham Campus, Germany).
 

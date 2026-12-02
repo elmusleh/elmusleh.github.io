@@ -10,8 +10,7 @@ issued_by: "SuperDataScience, Hadelin de Ponteves, Kirill Eremenko"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/AI/Machine Learning A-Z.pdf"
 excerpt: "Comprehensive machine learning course covering both Python and R programming for data science applications."
-tags: ["Machine Learning", "Python", "R", "Data Science", "SuperDataScience", "Comprehensive Course"]
----
+tags: ["Machine Learning", "Python"]---
 
 This certification represents completion of one of the most comprehensive machine learning courses available, covering both Python and R programming languages. The course provides hands-on experience with a wide range of machine learning algorithms and techniques.
 

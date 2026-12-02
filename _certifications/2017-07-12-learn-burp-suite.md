@@ -10,8 +10,7 @@ issued_by: "Geri Revay"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/Hacking/Learn Burp Suite, the Nr 1 web hacking tool online.pdf"
 excerpt: "Specialized course on Burp Suite, the industry-standard web application security testing tool for penetration testers and security professionals."
-tags: ["Burp Suite", "Web Security", "Penetration Testing", "Web Application Security", "Security Tools"]
----
+tags: ["Burp Suite", "Penetration Testing"]---
 
 This certification demonstrates expertise in using Burp Suite, the leading web application security testing platform. The course provides comprehensive knowledge of web application penetration testing using this powerful tool.
 

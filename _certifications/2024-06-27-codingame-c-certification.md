@@ -10,8 +10,7 @@ issued_by: "CodinGame by CoderPad"
 platform: "CodinGame"
 verification_url: "{{ base_path }}/files/certifications/CodinGame/C_Certification.pdf"
 excerpt: "Professional C programming certification validating advanced coding skills and problem-solving abilities in C language."
-tags: ["C", "Programming", "Certification", "Coding", "Problem Solving", "Algorithms"]
----
+tags: ["C", "Embedded Systems"]---
 
 This certification validates advanced proficiency in C programming through comprehensive testing of coding skills, algorithmic thinking, and problem-solving abilities. The certification is awarded by CodinGame, a platform recognized for rigorous programming assessments.
 

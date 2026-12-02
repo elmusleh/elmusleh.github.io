@@ -10,8 +10,7 @@ issued_by: "David Joseph Katz"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/JavaScript/Essentials in JavaScript ES6 - A Fun and Clear introduction.pdf"
 excerpt: "Modern JavaScript ES6 course covering the latest features and improvements in ECMAScript 2015/2016."
-tags: ["JavaScript", "ES6", "ECMAScript", "Modern JavaScript", "Web Development"]
----
+tags: ["JavaScript", "Node.js", "React"]---
 
 This certification demonstrates comprehensive knowledge of modern JavaScript ES6 (ECMAScript 2015/2016) features and their practical applications in web development. The course provides both theoretical understanding and hands-on implementation skills.
 

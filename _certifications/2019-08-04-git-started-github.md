@@ -10,8 +10,7 @@ issued_by: "Jason Taylor"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/DevOps/Git Started with GitHub Online.pdf"
 excerpt: "Comprehensive Git and GitHub course covering version control fundamentals, collaboration workflows, and best practices."
-tags: ["Git", "GitHub", "Version Control", "DevOps", "Collaboration", "Development Workflow"]
----
+tags: ["CI/CD", "Git", "GitHub Actions"]---
 
 This certification demonstrates comprehensive knowledge of Git version control and GitHub collaboration platform. The course covers essential skills for modern software development workflows and team collaboration.
 

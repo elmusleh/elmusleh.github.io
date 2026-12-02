@@ -4,7 +4,7 @@ excerpt: "A hackathon prototype built during the Spherecast Hackathon, exploring
 collection: projects
 date: 2026-04-22
 authors: ["Mohammad El Musleh"]
-tags: [Python, RAG, LLM, Generative AI, SQLite, AI-Assisted Development]
+tags: ["AI-Assisted Development", "FAISS", "Generative AI", "LLM", "Playwright", "Python", "RAG", "SQLite"]
 # paperurl: ""
 ---
 

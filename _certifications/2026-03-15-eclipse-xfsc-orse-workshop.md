@@ -10,8 +10,7 @@ issued_by: "FACIS Connect / GAIA-X"
 platform: "FACIS Connect 2026"
 verification_url: "https://www.facis.eu/event/facis-connect-2026/"
 excerpt: "Hands-on workshop on the Eclipse XFSC Orchestration Engine (ORCE) and Federation Architecture Patterns (FAPs) for decentralized identity and data space infrastructure."
-tags: ["Eclipse XFSC", "ORCE", "FAP", "Decentralized Identity", "Gaia-X", "Self-Sovereign Identity", "Node-RED", "Data Spaces"]
----
+tags: ["Eclipse XFSC", "Node-RED"]---
 
 This workshop provided hands-on training with the **Eclipse XFSC Orchestration Engine (ORCE)** — a Node-RED-based low-code orchestration engine for automating complex federation workflows in sovereign data spaces (Gaia-X, IDSA). The workshop covered the **Federation Architecture Patterns (FAPs)** developed by the FACIS initiative under the EU IPCEI-CIS program.
 

@@ -4,8 +4,7 @@ excerpt: "Open-source cross-browser extension live in the Chrome, Firefox, and E
 collection: projects
 date: 2026-09-15
 authors: ["Mohammad El Musleh"]
-tags: [TypeScript, Svelte, Next.js, Supabase, CI/CD, GitHub Actions, AI-Assisted Development]
----
+tags: ["AI-Assisted Development", "CI/CD", "GitHub Actions", "Next.js", "Supabase", "Svelte", "TypeScript"]---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** This project was built with AI coding agents that I directed and reviewed.

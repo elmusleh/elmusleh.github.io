@@ -10,8 +10,7 @@ issued_by: "Nikhil Parekh"
 platform: "Udemy Inc"
 verification_url: "{{ base_path }}/files/certifications/Hacking/How Hackers Infiltrate Computer Using Trojans online.pdf"
 excerpt: "Specialized course focusing on Trojan malware, infection vectors, and techniques used by attackers to compromise computer systems."
-tags: ["Trojans", "Malware", "Computer Security", "Cybersecurity", "Attack Vectors"]
----
+tags: ["Network Security"]---
 
 This certification provides in-depth knowledge of Trojan malware and the techniques used by cybercriminals to infiltrate computer systems. The course covers both theoretical understanding and practical analysis of Trojan-based attacks.
 

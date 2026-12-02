@@ -10,8 +10,7 @@ issued_by: "Anirudh Balasubramanian"
 platform: "Coursera Inc"
 verification_url: "{{ base_path }}/files/certifications/C++/Creating Your First C++ Application.pdf"
 excerpt: "Hands-on course focusing on practical C++ application development from concept to implementation."
-tags: ["C++", "Application Development", "Hands-on", "Practical", "Software Development"]
----
+tags: ["C++"]---
 
 This certification demonstrates practical skills in C++ application development, covering the complete development lifecycle from initial concept to final implementation. The course emphasizes hands-on learning and real-world application scenarios.
 

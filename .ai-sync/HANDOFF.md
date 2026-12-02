@@ -2,19 +2,19 @@
 last_agent: Antigravity
 timestamp: 2026-12-02
 status: complete
-current_phase: "Full Profile Alignment, Categorized Skills & Sidebar UX Fix"
-current_task: "Align elmusleh.github.io as the complete professional profile with categorized skills and zero sidebar overflow"
+current_phase: "Auto-Detected Technical Skills, CI & Zero-Removal Single Source of Truth"
+current_task: "Apply all portfolio suggestions without removing personal content and fix technical skill auto-detection"
 stop_reason: none
 ---
 
 ## What Was Completed
 
-- Removed top CV/vCard/Calendly buttons from `_pages/about.md`, updated the summary, and removed the LLM N.B. note.
-- Fixed desktop sidebar horizontal scrolling (`_sass/layout/_sidebar.scss`: `overflow-x: hidden`, desktop wrapping on `.author__urls li`) and shortened `_config.yml` `author.location` to `Germany`.
-- Fixed `"Published in ..."` on Experience/Education detail pages (`_layouts/single.html`), fixed `C#` splitting bug in `_includes/tag-list.html`, and routed portfolio page skill pills to `/skills/?tag=...`.
-- Redesigned `Technical Skills` into 6 CV-aligned categories sorted by evidence count (`assets/js/skills-cloud.js`, `assets/css/main.scss`), fixed reverse sorting, double-escaping, and `C`/`C++`/`C#` collision in `assets/js/skills-page.js`, normalized tags across all 23 portfolio documents, and regenerated `assets/skills-feed.json`.
-- Completed `_education/` coursework bullets & detail bodies, aligned `_experience/` (including cleaned 2016/2017 GIS entries), fixed Smartphone IMU publication date (`Feb 2020`) & publication category labels, aligned `_languages/`, removed non-merit `2014-09-01-half-tuition-scholarship.md`, filtered awards out of homepage `Certifications & Workshops`, and added clickable proof links to `Hackathon Awards`.
+- Built boundary-safe technical skill auto-detection in `scripts/generate_skills_feed.py` across all 6 collections (`experience`, `projects`, `publications`, `education`, `certifications`, `posts`), synced canonical technical tags across 58 documents (96 canonical skills), and added `--check` mode.
+- Fixed `assets/js/skills-page.js` partial-match bug where unmatched tags containing `"c"` falsely matched `"C"`.
+- Preserved complete personal history (zero removals): restored `_certifications/2014-09-01-half-tuition-scholarship.md` with accurate tuition-reduction wording, kept all personal social profiles in a compact `More profiles` collapsible block in `_includes/author-profile.html`, and grouped earlier general courses in collapsible `<details>` blocks on `_pages/certifications.md`.
+- Added 2026 1st-place award pages (`2026-09-20-iaa-transportation-hackathon.md`, `2026-06-15-ai-robotics-hackathon-berlin.md`), exposed `Projects`, `Publications`, `Certifications`, `Skills`, and `Blog Posts` in `_data/navigation.yml`, and added `.github/workflows/site-check.yml`.
 
 ## Build Status
 
-- Full validator (66 markdown files, 23 skills-feed docs, YAML front matter, trailing newlines, local assets, JS syntax): PASS
+- `python3 scripts/generate_skills_feed.py --check`: PASS (58 documents, 96 canonical skills)
+- `node --check` + full YAML/newline/asset validator: PASS

@@ -288,3 +288,56 @@ html[data-theme="dark"] {
 .archive__item--compact:last-child {
   border-bottom: none;
 }
+
+/* ==========================================================================
+   SIDEBAR — collapsible secondary profiles & certifications archive groups
+   ========================================================================== */
+
+.author__more-item {
+  margin-top: 6px;
+}
+
+.author__more-links summary {
+  cursor: pointer;
+  font-size: 0.85em;
+  color: var(--skill-accent);
+  list-style: none;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.author__more-links summary::-webkit-details-marker {
+  display: none;
+}
+
+.author__more-links summary::before {
+  content: "+ ";
+  font-weight: 700;
+}
+
+.author__more-links[open] summary::before {
+  content: "− ";
+}
+
+.author__more-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.cert-archive-group {
+  margin: 0.9em 0;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  padding: 0.6em 0.9em;
+}
+
+.cert-archive-group summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--skill-accent);
+}
+
+.cert-archive-group__body {
+  margin-top: 0.75em;
+}

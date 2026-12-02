@@ -1,0 +1,65 @@
+name: Portfolio Site Check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JS syntax
+        run: |
+          node --check assets/js/skills-cloud.js
+          node --check assets/js/skills-page.js
+
+      - name: Verify skills-feed.json is up to date
+        run: python3 scripts/generate_skills_feed.py --check
+
+      - name: Validate YAML front matter, trailing newlines, and local assets
+        run: |
+          python3 - <<'PYEOF'
+          import glob, json, os, re, urllib.parse, yaml
+
+          with open('_config.yml', encoding='utf-8') as f:
+              cfg = yaml.safe_load(f)
+          assert cfg['author']['linkedin'] == 'el-musleh', 'Expected LinkedIn handle el-musleh'
+
+          feed = json.load(open('assets/skills-feed.json', encoding='utf-8'))
+          assert len(feed) > 0, 'Empty skills feed'
+
+          for folder in ['_projects', '_experience', '_education', '_certifications', '_languages', '_publications', '_pages']:
+              for path in sorted(glob.glob(f'{folder}/*.md')):
+                  raw = open(path, 'rb').read()
+                  assert raw.endswith(b'\n'), f'Missing trailing newline: {path}'
+                  txt = raw.decode('utf-8')
+                  parts = txt.split('---', 2)
+                  assert len(parts) == 3 and parts[0] == '', f'Bad front matter: {path}'
+                  fm = yaml.safe_load(parts[1])
+                  assert isinstance(fm, dict) and 'title' in fm, f'Missing title: {path}'
+                  for m in re.finditer(r'!\[[^\]]*\]\((/[^)]+)\)', txt):
+                      rel = urllib.parse.unquote(m.group(1).lstrip('/'))
+                      assert os.path.exists(rel), f'Missing image {rel} in {path}'
+                  for m in re.finditer(r'(?:href="[^"]*|paperurl:\s*"|\()(/files/[^")]+)', txt):
+                      rel = urllib.parse.unquote(m.group(1).lstrip('/'))
+                      assert os.path.exists(rel), f'Missing file {rel} in {path}'
+          print('All site checks passed.')
+          PYEOF

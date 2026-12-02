@@ -51,51 +51,37 @@
    Status: ⏳ Unimplemented
    Reason Deferred: Minor polish.
 
-8. Add a GitHub Actions PR/push verification workflow for YAML front matter, local assets, and leaked-draft checks. — Priority 80% (High value) [Security]
-   What: Run a fast CI check on every push to `master` that validates `_config.yml`, collection front matter, local `/files/` and `/images/` targets, and blocks internal draft phrasing or outdated personal contact info.
-   Why: Prevents broken contact links (`elmusleh_contacts.vcf`), wrong social handles (`elmusleh` vs `el-musleh`), or internal notes from ever going live on GitHub Pages.
-   How: Add `.github/workflows/site-check.yml` running the Python validator against `_config.yml` and all Markdown collections on push and pull request.
-   Status: ⏳ Unimplemented
-   Reason Deferred: Awaiting user prioritization.
-
-9. Add real hardware photos (CareArm arm, JETANK robot, self-balancing Tumbller bench) to `_projects/`. — Priority 74% (High value) [Professionalism]
+8. Add real hardware photos (CareArm arm, JETANK robot, self-balancing Tumbller bench) to `_projects/`. — Priority 74% (High value) [Professionalism]
    What: Store compressed hardware photos in `images/projects/` and embed them in the `CareArm`, `JETANK`, and `VEGA` project pages.
    Why: Recruiters clicking from your Work Samples PDF or CV immediately see physical proof of your hands-on robotics builds alongside the technical write-ups.
    How: Resize photos to ~1200px width in `images/projects/` and add `![caption](/images/projects/<file>.jpg)` near the top of each project page.
    Status: ⏳ Unimplemented
    Reason Deferred: Hardware photos are not yet stored in the repository.
 
-10. Trim personal social links (Facebook, Instagram, Goodreads) from the portfolio sidebar. — Priority 68% (Nice to have) [Professionalism]
-    What: Keep only professional/academic links (Email, GitHub, LinkedIn, Google Scholar, ORCID, YouTube, XING) in `_config.yml`'s `author` block.
-    Why: Keeps the sidebar compact so visitors never need to scroll vertically to reach GitHub/LinkedIn and focuses recruiter attention on engineering profiles.
-    How: Comment out `facebook`, `goodreads`, and `instagram` under `author:` in `_config.yml`.
-    Status: ⏳ Unimplemented
-    Reason Deferred: Personal preference — awaiting user confirmation on which social accounts to keep public.
+9. Generate a `career-hub` CV/profile parity check script against `elmusleh.github.io`. — Priority 72% (High value) [Best practices]
+   What: Add a lightweight Python check comparing dates, titles, and projects between `elmusleh.github.io` and `CANDIDATE_PROFILE.md` so the website stays the synchronized single source of truth.
+   Why: Prevents dates or new projects from drifting between the public portfolio and job applications.
+   How: Write a read-only script `scripts/check_profile_parity.py` reporting any title or date mismatch.
+   Status: ⏳ Unimplemented
+   Reason Deferred: Awaiting user prioritization.
 
-11. Expose `Projects`, `Publications`, and `Skills` links in the top header navigation (`_data/navigation.yml`). — Priority 72% (High value) [Professionalism]
-    What: Uncomment `Projects`, `Publications`, and `Skills` in `_data/navigation.yml` next to `Blog Posts`.
-    Why: Currently only `Blog Posts` appears in the top bar; visitors reading a project or publication cannot jump straight to `/projects/` or `/skills/` without returning to the homepage.
-    How: Add `Projects` (`/projects/`), `Publications` (`/publications/`), and `Skills` (`/skills/`) under `main:` in `_data/navigation.yml`.
+10. Add a weekly scheduled external-link audit workflow (`linkinator`) on GitHub Actions. — Priority 64% (Nice to have) [Best practices]
+    What: Run `linkinator` weekly against `https://elmusleh.github.io` to catch broken external URLs (GitHub files, DiVA PDF, Credly badges, YouTube demos).
+    Why: External hosts move or expire URLs over time even when local site files do not change.
+    How: Add a weekly `schedule` workflow `.github/workflows/link-check.yml` running `npm run audit:links`.
     Status: ⏳ Unimplemented
-    Reason Deferred: Kept existing minimal header nav until user confirms desired top-bar links.
+    Reason Deferred: Awaiting user prioritization for scheduled network CI checks.
 
-12. Automate `scripts/generate_skills_feed.py` via a GitHub Actions workflow or pre-commit hook. — Priority 76% (High value) [Best practices]
-    What: Run `python3 scripts/generate_skills_feed.py` automatically whenever `_projects/`, `_experience/`, `_education/`, or `_publications/` change.
-    Why: Prevents `assets/skills-feed.json` from ever going stale again when a new project or role is added.
-    How: Add a pre-commit check or CI step that runs `generate_skills_feed.py` and fails if `git diff -- assets/skills-feed.json` is non-empty.
+11. Attach public certificate PDFs/images to the 2026 IAA Transportation and Hacklab Berlin award pages. — Priority 60% (Nice to have) [Professionalism]
+    What: Place exported certificate files under `files/certifications/award/` and link them from the two new 2026 award pages.
+    Why: Gives visitors direct visual proof of both 1st-place wins alongside the Black Forest and Carlsberg certificates.
+    How: Copy the certificate files into `files/certifications/award/` and add download links to both Markdown files.
     Status: ⏳ Unimplemented
-    Reason Deferred: Awaiting user prioritization of CI workflows for the site.
+    Reason Deferred: Certificate files are not yet placed in `files/certifications/award/`.
 
-13. Curate or archive off-brand 2017 Udemy hacking/Photoshop & soft-skill entries in `_certifications/`. — Priority 65% (Nice to have) [Professionalism]
-    What: Move 2017 courses (`Photoshop`, `Trojans`, `WiFi Hacking`, `Success`, `Preparation for Job Interviews`) out of the active `_certifications/` list or add a `featured: true` filter on `/certifications/`.
-    Why: Keeps `/certifications/` laser-focused on robotics, embedded systems, C/C++/C#, and AI credentials when recruiters click "View all certifications & workshops".
-    How: Add `featured: true` to engineering certifications or archive older non-engineering entries in `_drafts/`.
+12. Add a live search/filter input on `/skills/` for instant skill lookup across all 58 indexed pages. — Priority 55% (Nice to have) [UX]
+    What: Render a client-side search box at the top of `/skills/` that filters visible skills live as visitors type.
+    Why: With 96 auto-detected technical skills across 58 pages, typing "ROS" or "CAN" lets recruiters jump straight to matching evidence.
+    How: Add an `<input type="search">` in `assets/js/skills-page.js` filtering `.skill-section` elements on `input`.
     Status: ⏳ Unimplemented
-    Reason Deferred: Kept full historical archive intact per "complete profile" goal unless user wants older certs hidden.
-
-14. Add dedicated award pages for the 2026 IAA Transportation and Hacklab Berlin 1st-place wins in `_certifications/`. — Priority 62% (Nice to have) [Professionalism]
-    What: Create `_certifications/2026-09-20-iaa-transportation-hackathon.md` and `2026-06-15-ai-robotics-hackathon-berlin.md` (`type: award`) with certificate images/links.
-    Why: Right now `/certifications/` shows Carlsberg (2020) and Black Forest (May 2026) under Awards, but is missing your two newest 1st-place hackathon wins.
-    How: Add the two Markdown files mirroring `2026-05-10-black-forest-hackathon.md` and commit any public certificate PDFs/images to `files/certifications/award/`.
-    Status: ⏳ Unimplemented
-    Reason Deferred: Public certificate files for those two wins are not yet stored under `files/certifications/award/`.
+    Reason Deferred: Nice-to-have UX polish; awaiting user prioritization.

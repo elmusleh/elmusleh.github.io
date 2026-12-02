@@ -10,8 +10,7 @@ issued_by: "David Dalsveen"
 platform: "Coursera Inc"
 verification_url: "{{ base_path }}/files/certifications/C++/C++ Classes and Objects.pdf"
 excerpt: "Comprehensive course on object-oriented programming in C++, focusing on classes, objects, and OOP principles."
-tags: ["C++", "Classes", "Objects", "Object-Oriented Programming", "OOP", "Software Design"]
----
+tags: ["C++", "OOP"]---
 
 This certification demonstrates mastery of object-oriented programming concepts in C++, with a focus on classes, objects, and the fundamental principles of OOP. The course provides both theoretical understanding and practical implementation skills.
 

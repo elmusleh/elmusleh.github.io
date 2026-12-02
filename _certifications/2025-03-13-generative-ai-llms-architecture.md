@@ -10,8 +10,7 @@ issued_by: "IBM"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/CSKHZ98J5CRW"
 excerpt: "Advanced course on Generative AI and Large Language Models architecture, focusing on data preparation and system design."
-tags: ["Generative AI", "LLMs", "Architecture", "Data Preparation", "IBM", "Machine Learning"]
----
+tags: ["Generative AI", "LLM", "Machine Learning"]---
 
 This certification provides comprehensive knowledge of Generative AI and Large Language Models (LLMs) architecture, with a focus on data preparation strategies and system design principles. The course covers both theoretical foundations and practical implementation aspects.
 

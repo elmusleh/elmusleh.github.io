@@ -10,8 +10,7 @@ issued_by: "Packt"
 platform: "Coursera Inc"
 verification_url: "https://coursera.org/share/47dc257433a90fe8c14f8eea98de95dc"
 excerpt: "Modern developer course on leveraging GitHub Copilot and ChatGPT for enhanced productivity and smarter coding practices."
-tags: ["GitHub Copilot", "ChatGPT", "AI Development", "Productivity", "Packt", "Modern Development"]
----
+tags: ["AI-Assisted Development"]---
 
 This certification provides comprehensive training on using GitHub Copilot and ChatGPT to enhance developer productivity and code quality. The course focuses on practical integration of AI tools into modern development workflows.
 

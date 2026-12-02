@@ -359,27 +359,30 @@
       if (exactMatch) return exactMatch;
 
       // 2. Case-insensitive match
-      var caseInsensitiveMatch = keys.find(function(k) { return k.toLowerCase() === activeTag.toLowerCase(); });
+      var lowerTag = activeTag.toLowerCase();
+      var caseInsensitiveMatch = keys.find(function(k) { return k.toLowerCase() === lowerTag; });
       if (caseInsensitiveMatch) {
         Utils.log('Found case-insensitive match', { searched: activeTag, found: caseInsensitiveMatch });
         return caseInsensitiveMatch;
       }
-      
-      // 3. Programming language variations (C++, C#, C++, etc.)
+
+      // 3. Safe normalized alias match (keeps +, #, and never collapses C++ / C# into C)
       var normalizedSearch = normalizeProgrammingLanguage(activeTag);
       var normalizedMatch = keys.find(function(k) { return normalizeProgrammingLanguage(k) === normalizedSearch; });
       if (normalizedMatch) {
-        Utils.log('Found normalized programming language match', { searched: activeTag, normalized: normalizedSearch, found: normalizedMatch });
+        Utils.log('Found normalized match', { searched: activeTag, normalized: normalizedSearch, found: normalizedMatch });
         return normalizedMatch;
       }
-      
-      // 4. Partial match (for skills that might contain the search term)
-      var partialMatch = keys.find(function(k) { 
-        return k.toLowerCase().includes(activeTag.toLowerCase()) || 
-               activeTag.toLowerCase().includes(k.toLowerCase());
-      });
-      if (partialMatch) return partialMatch;
-      
+
+      // 4. Safe partial match ONLY for multi-character terms (>= 3 chars) to prevent single-letter false matches like "C"
+      if (lowerTag.length >= 3) {
+        var partialMatch = keys.find(function(k) {
+          var lowerKey = k.toLowerCase();
+          return lowerKey.length >= 3 && (lowerKey.includes(lowerTag) || lowerTag.includes(lowerKey));
+        });
+        if (partialMatch) return partialMatch;
+      }
+
       Utils.log('No match found for skill', { searched: activeTag });
       return null;
     }

@@ -10,8 +10,7 @@ issued_by: "Engineer to Engineer (E2E) Uppsala"
 platform: "Angstrom Makerspace (Onsite)"
 verification_url: "{{ base_path }}/files/certifications/workshop/3D printing workshop.jpg"
 excerpt: "Hands-on workshop covering 3D printing fundamentals, design principles, and practical applications."
-tags: ["3D Printing", "Workshop", "Additive Manufacturing", "Design", "Prototyping", "Engineering"]
----
+tags: ["3D Printing", "Hardware Troubleshooting"]---
 
 This intensive workshop provided comprehensive training in 3D printing technologies, covering both theoretical foundations and hands-on practical experience. The workshop was conducted at the Angstrom Makerspace, providing access to professional-grade 3D printing equipment.
 

@@ -10,8 +10,7 @@ issued_by: "Skills Network"
 platform: "Coursera Inc"
 verification_url: "https://www.coursera.org/account/accomplishments/verify/F9J0IONUHQY5"
 excerpt: "Comprehensive introduction to Generative AI technologies and their real-world applications across various industries."
-tags: ["Generative AI", "Introduction", "Applications", "Skills Network", "Machine Learning", "AI"]
----
+tags: ["Generative AI", "Machine Learning"]---
 
 This certification provides a foundational understanding of Generative AI technologies and their practical applications in various domains. The course covers the fundamental concepts, technologies, and use cases that define the generative AI landscape.
 

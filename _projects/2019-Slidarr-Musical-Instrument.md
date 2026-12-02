@@ -5,8 +5,7 @@ collection: projects
 date: 2019-05-23
 paperurl: "/files/projects/2019-Construction-of-the-Slidarr.pdf"
 authors: ["Mats Jonsson", "Sören Meinken", "Mohammad El Musleh"]
-tags: [Embedded Systems, C, MATLAB, Signal Processing, ARM Cortex-M, MIDI]
----
+tags: ["Arduino", "ARM Cortex-M", "C", "Embedded Systems", "MATLAB", "MIDI", "Signal Processing"]---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** For transparency, the content of this page was partially or mainly created with AI assistance tools.

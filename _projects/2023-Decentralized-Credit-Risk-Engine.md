@@ -5,8 +5,7 @@ collection: projects
 date: 2023-05-01
 # paperurl: ""
 authors: ["Mohammad El Musleh"]
-tags: [JavaScript, Node.js, Solidity, Smart Contracts, Ethereum, Blockchain]
----
+tags: ["Ethereum", "Git", "JavaScript", "Node.js", "Smart Contracts", "Solidity"]---
 
 <div class="notice--info" markdown="1">
 **🤖 AI Disclosure:** For transparency, the content of this page was partially or mainly created with AI assistance tools.

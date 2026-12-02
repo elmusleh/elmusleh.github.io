@@ -4,7 +4,7 @@ excerpt: "A group activity planning app built in 30 hours at the Cursor Hackatho
 collection: projects
 date: 2026-03-21
 authors: ["Mohammad El Musleh"]
-tags: [React, PostgreSQL, JavaScript, LLM, Generative AI, Docker, Git, AI-Assisted Development]
+tags: ["AI-Assisted Development", "Docker", "Generative AI", "Git", "JavaScript", "LLM", "Node.js", "PostgreSQL", "React"]
 # paperurl: ""
 ---
 
